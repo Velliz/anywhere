@@ -10,9 +10,11 @@ RUN apk --no-cache add php7 php7-session php7-common php7-fpm php7-pdo php7-pdo_
     php7-zip php7-fileinfo \
     git nginx supervisor curl zlib-dev zlib musl zip
 
-# fix work iconv library with alpine (same release repository, no edge pin)
-RUN apk --no-cache add gnu-libiconv
-ENV LD_PRELOAD="/usr/lib/preloadable_libiconv.so php"
+# fix work iconv library with alpine: musl iconv rejects //TRANSLIT (dompdf font
+# registration). gnu-libiconv 1.16 (alpine >= 3.13) breaks the LD_PRELOAD fix, so
+# pin 1.15-r3 from the stable v3.13 repository (not edge)
+RUN apk --no-cache add --repository http://dl-cdn.alpinelinux.org/alpine/v3.13/community/ gnu-libiconv=1.15-r3
+ENV LD_PRELOAD="/usr/lib/preloadable_libiconv.so"
 
 # Configure nginx
 COPY bootstrap/nginx.conf /etc/nginx/nginx.conf
