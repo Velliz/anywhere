@@ -115,6 +115,20 @@ class pdf extends AnywhereView
     {
         parent::__construct();
 
+        //Puko's error handler turns every warning into a 500, even ones dompdf
+        //silences with @ (e.g. libpng "iCCP: known incorrect sRGB profile" from
+        //@imagecreatefrompng). Ignore silenced warnings, pass the rest to Puko.
+        $previous = null;
+        $previous = set_error_handler(function ($errno, $errstr, $errfile, $errline) use (&$previous) {
+            if (!(error_reporting() & $errno)) {
+                return true;
+            }
+            if (is_callable($previous)) {
+                return call_user_func($previous, $errno, $errstr, $errfile, $errline);
+            }
+            return false;
+        });
+
         $rootPath = dirname(__DIR__);
         $storagePath = $rootPath . DIRECTORY_SEPARATOR . 'storage';
 
