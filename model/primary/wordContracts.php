@@ -66,7 +66,7 @@ class wordContracts extends word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM word WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class wordContracts extends word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, user_id, word_name, request_sample
@@ -110,7 +110,7 @@ class wordContracts extends word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -144,7 +144,7 @@ class wordContracts extends word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

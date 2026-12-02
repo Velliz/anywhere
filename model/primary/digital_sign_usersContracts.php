@@ -66,7 +66,7 @@ class digital_sign_usersContracts extends digital_sign_users implements ModelCon
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM digital_sign_users WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class digital_sign_usersContracts extends digital_sign_users implements ModelCon
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, user_id, name, phone, email, type, ktp, npwp, address, city, province, gender, place_of_birth, date_of_birth, org_unit, work_unit, position, is_verified, callback_url, is_speciment
@@ -110,7 +110,7 @@ class digital_sign_usersContracts extends digital_sign_users implements ModelCon
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -161,7 +161,7 @@ class digital_sign_usersContracts extends digital_sign_users implements ModelCon
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

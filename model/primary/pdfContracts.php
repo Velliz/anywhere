@@ -66,7 +66,7 @@ class pdfContracts extends pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM pdf WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class pdfContracts extends pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, user_id, report_name, html, css, php_script, output_mode, paper, orientation, request_type, request_url, request_sample, css_external
@@ -110,7 +110,7 @@ class pdfContracts extends pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -154,7 +154,7 @@ class pdfContracts extends pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

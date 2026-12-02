@@ -108,7 +108,6 @@ TAIL;
     public function update($id_mail)
     {
         $data['id_mail'] = $id_mail;
-        $data['api_key'] = mailContracts::GetApiKeyById($id_mail);
 
         return $data;
     }
@@ -122,7 +121,6 @@ TAIL;
     public function html($id_mail)
     {
         $data['id_mail'] = $id_mail;
-        $data['api_key'] = mailContracts::GetApiKeyById($id_mail);
 
         return $data;
     }
@@ -136,7 +134,6 @@ TAIL;
     public function style($id_mail)
     {
         $data['id_mail'] = $id_mail;
-        $data['api_key'] = mailContracts::GetApiKeyById($id_mail);
 
         return $data;
     }
@@ -247,7 +244,7 @@ TAIL;
                 $data['reason'] = 'request URL not defined.';
                 die(json_encode($data));
             }
-            $fetch = file_get_contents($this->requesturl);
+            $fetch = \plugins\SafeFetch::Get($this->requesturl);
             if (!$fetch) {
                 $data['status'] = 'failed';
                 $data['reason'] = 'url return zero data.';
@@ -295,7 +292,7 @@ TAIL;
 
         if (isset($coreData['attachment']) && is_array($coreData['attachment'])) {
             foreach ($coreData['attachment'] as $key => $val) {
-                $this->mail->addStringAttachment(file_get_contents($val->url), $val->name);
+                $this->mail->addStringAttachment(\plugins\SafeFetch::Get($val->url), $val->name);
             }
         }
 
@@ -393,7 +390,6 @@ TAIL;
     public function timeline($id_mail = '')
     {
         $data['id_mail'] = $id_mail;
-        $data['api_key'] = mailContracts::GetApiKeyById($id_mail);
 
         return $data;
     }

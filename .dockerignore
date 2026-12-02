@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+.vscode
+node_modules
+vendor
+tests
+storage/tmp/*
+storage/tmpfonts/*
+storage/*.sql
+.env
+.env.*
+!.env.example
+docker-compose.yml

@@ -121,6 +121,7 @@ class pdf extends Service
 
         //update
         $pdf = new \plugins\model\primary\pdf($id);
+        $this->AuthorizeOwner($pdf);
         $pdf->modified = $this->GetServerDateTime();
         $pdf->muid = $this->user['id'];
 
@@ -173,6 +174,7 @@ class pdf extends Service
     public function delete($id = '')
     {
         $pdf = new \plugins\model\primary\pdf($id);
+        $this->AuthorizeOwner($pdf);
         $pdf->modified = $this->GetServerDateTime();
         $pdf->muid = $this->user['id'];
 
@@ -188,6 +190,7 @@ class pdf extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -195,9 +198,7 @@ class pdf extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\pdfContracts::SearchDataPagination($keyword);
     }
@@ -205,6 +206,7 @@ class pdf extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -212,9 +214,7 @@ class pdf extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['pdf'] = \model\primary\pdfContracts::SearchData($keyword);
         return $data;
@@ -239,10 +239,12 @@ class pdf extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $pdf = new \plugins\model\primary\pdf($id);
+        $this->AuthorizeOwner($pdf);
 
         //response
         $data['pdf'] = [
@@ -268,6 +270,7 @@ class pdf extends Service
      * @param $id
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function update_html($id = '')
     {
@@ -277,6 +280,7 @@ class pdf extends Service
         }
 
         $pdf = new \plugins\model\primary\pdf($id);
+        $this->AuthorizeOwner($pdf);
         $pdf->modified = $this->GetServerDateTime();
         $pdf->muid = $this->user['id'];
 
@@ -308,6 +312,7 @@ class pdf extends Service
      * @param $id
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function update_style($id = '')
     {
@@ -317,6 +322,7 @@ class pdf extends Service
         }
 
         $pdf = new \plugins\model\primary\pdf($id);
+        $this->AuthorizeOwner($pdf);
         $pdf->modified = $this->GetServerDateTime();
         $pdf->muid = $this->user['id'];
 

@@ -1,17 +1,18 @@
-FROM alpine:3.12
+FROM alpine:3.15
 
 LABEL Maintainer="Didit Velliz <diditvelliz@gmail.com>" \
       Description="Anywhere-PHP Docker Build Files."
 
-# Install packages anywhere
-RUN apk --no-cache add php7 php7-session php7-common php7-fpm php7-pdo php7-xdebug php7-intl php7-bcmath \
-    php7-gmp php7-iconv php-pdo_mysql php7-json php7-openssl php7-curl php7-mbstring php7-gd php7-zlib \
-    php7-xml php7-phar php7-intl php7-dom php7-ctype php7-zip php7-xmlwriter php7-xmlrpc php7-fileinfo \
+# Install packages anywhere (alpine 3.15 ships php7 = PHP 7.4.x)
+RUN apk --no-cache add php7 php7-session php7-common php7-fpm php7-pdo php7-pdo_mysql php7-intl php7-bcmath \
+    php7-gmp php7-iconv php7-json php7-openssl php7-curl php7-mbstring php7-gd php7-zlib \
+    php7-xml php7-xmlreader php7-xmlwriter php7-simplexml php7-tokenizer php7-phar php7-dom php7-ctype \
+    php7-zip php7-fileinfo \
     git nginx supervisor curl zlib-dev zlib musl zip
 
-# fix work iconv library with alpine
-RUN apk add gnu-libiconv=1.15-r2 --update-cache --repository http://dl-cdn.alpinelinux.org/alpine/edge/community
-ENV LD_PRELOAD /usr/lib/preloadable_libiconv.so php
+# fix work iconv library with alpine (same release repository, no edge pin)
+RUN apk --no-cache add gnu-libiconv
+ENV LD_PRELOAD="/usr/lib/preloadable_libiconv.so php"
 
 # Configure nginx
 COPY bootstrap/nginx.conf /etc/nginx/nginx.conf
@@ -28,18 +29,19 @@ RUN mkdir -p /var/www/html
 WORKDIR /var/www/html
 COPY . /var/www/html/
 
-# Dir permissions
-RUN chown -R root:root /var/www/html \
-    && chmod -R 755 /var/www/html
-
-RUN mkdir -p /var/www/html/storage/tmp \
-    && mkdir -p /var/www/html/storage/fonts \
-    && chown -R nobody:nobody /var/www/html/storage \
-    && chmod -R 775 /var/www/html/storage
-
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/bin --filename=composer
-RUN composer install --ignore-platform-reqs --no-dev
+RUN composer install --ignore-platform-reqs --no-dev --no-interaction --optimize-autoloader
+
+# Dir permissions: code is read-only for the php-fpm user (nobody);
+# only runtime directories are writable and nginx never executes PHP there
+RUN chown -R root:root /var/www/html \
+    && find /var/www/html -type d -exec chmod 755 {} + \
+    && find /var/www/html -type f -exec chmod 644 {} + \
+    && mkdir -p /var/www/html/storage/tmp /var/www/html/storage/fonts /var/www/html/storage/tmpfonts \
+    && chown -R nobody:nobody /var/www/html/storage/tmp /var/www/html/storage/fonts /var/www/html/storage/tmpfonts \
+    && chmod -R 750 /var/www/html/storage/tmp /var/www/html/storage/fonts /var/www/html/storage/tmpfonts \
+    && rm -f /var/www/html/storage/*.sql
 
 EXPOSE 80 443
 

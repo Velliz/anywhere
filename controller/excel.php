@@ -66,7 +66,6 @@ class excel extends AnywhereView
     public function update($id_excel)
     {
         $data['id_excel'] = $id_excel;
-        $data['api_key'] = excelContracts::GetApiKeyById($id_excel);
 
         return $data;
     }
@@ -471,7 +470,6 @@ class excel extends AnywhereView
     public function timeline($id_excel = '')
     {
         $data['id_excel'] = $id_excel;
-        $data['api_key'] = excelContracts::GetApiKeyById($id_excel);
 
         return $data;
     }

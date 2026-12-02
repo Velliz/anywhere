@@ -45,7 +45,6 @@ class images extends View
     public function update($id_image)
     {
         $data['id_image'] = $id_image;
-        $data['api_key'] = imagesContracts::GetApiKeyById($id_image);
 
         return $data;
     }
@@ -72,11 +71,11 @@ class images extends View
                 die(json_encode($data));
             }
             $coreData = (array)json_decode($_POST['jsondata']);
-            $requestFile = file_get_contents($coreData['url'], 'rb');
+            $requestFile = \plugins\SafeFetch::Get(isset($coreData['url']) ? $coreData['url'] : '');
         }
 
         if ($imageRender['request_type'] == 'URL') {
-            $requestFile = file_get_contents($imageRender['request_url'], 'rb');
+            $requestFile = \plugins\SafeFetch::Get($imageRender['request_url']);
         }
 
         if ($imageRender['request_type'] == 'GET') {
@@ -86,7 +85,7 @@ class images extends View
                 $data['reason'] = 'post data [jsondata] is not defined.';
                 die(json_encode($data));
             }
-            $requestFile = file_get_contents($url, 'rb');
+            $requestFile = \plugins\SafeFetch::Get($url);
         }
 
         $x = $imageRender['x'];
@@ -191,7 +190,6 @@ class images extends View
     public function timeline($id_image = '')
     {
         $data['id_image'] = $id_image;
-        $data['api_key'] = imagesContracts::GetApiKeyById($id_image);
 
         return $data;
     }

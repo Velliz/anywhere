@@ -2,6 +2,15 @@
 
 RewriteEngine On
 
+# never serve application internals, runtime storage or dumps
+RewriteRule ^(storage|vendor|config|controller|model|plugins|bootstrap|tests|upgrade|node_modules)(/|$) - [F,L,NC]
+RewriteRule \.(sql|lock|env|ini|log|md|yml|yaml|sh)$ - [F,L,NC]
+RewriteRule ^(composer\.json|package\.json|package-lock\.json|gulpfile\.js|phpunit\.xml|puko|routes\.php|Dockerfile)$ - [F,L,NC]
+
+# only the front controller may execute PHP
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule \.(php|phtml|phar|php\d)$ - [F,L,NC]
+
 RewriteCond %{REQUEST_URI} !(public|css)
 RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.gif|robots\.txt)$ [NC]
 RewriteCond %{REQUEST_FILENAME} !-f

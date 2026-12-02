@@ -62,6 +62,50 @@ class pdf extends AnywhereView
     private $tail = "</body></html>";
 
     /**
+     * Owner php_script support (per-page letterheads, page numbers) is opt-in:
+     * set PDF_PHP_SCRIPT=true in .env to enable it.
+     * @return bool
+     */
+    private static function PhpScriptEnabled()
+    {
+        return \plugins\SafeFetch::EnvFlag('PDF_PHP_SCRIPT');
+    }
+
+    /**
+     * Dompdf evaluates <script type="text/php"> nodes. The merged template
+     * contains untrusted data (posted jsondata, fetched URLs, template HTML),
+     * so every script tag is stripped from it first. Only afterwards is the
+     * owner's stored php_script injected, and only when enabled.
+     *
+     * @param string $template rendered html (template + data)
+     * @param string|null $script stored php_script of the template owner
+     * @return string
+     */
+    private function SecureTemplate($template, $script)
+    {
+        do {
+            $previous = $template;
+            $template = preg_replace('#<\s*/?\s*script\b[^>]*>#i', '', $template);
+        } while ($template !== $previous && $template !== null);
+
+        if ($template === null) {
+            throw new Exception('Template could not be processed.');
+        }
+
+        if (!self::PhpScriptEnabled() || !is_string($script) || trim($script) === '') {
+            return $template;
+        }
+
+        $php = $this->php_head . $script . $this->php_tail;
+        $pos = stripos($template, '<body>');
+        if ($pos === false) {
+            return $php . $template;
+        }
+        $pos += strlen('<body>');
+        return substr($template, 0, $pos) . $php . substr($template, $pos);
+    }
+
+    /**
      * pdf constructor.
      * @throws Exception
      */
@@ -75,7 +119,8 @@ class pdf extends AnywhereView
         $options = new Options();
         $options->set('isRemoteEnabled', true);
         $options->set('isHtml5ParserEnabled', true);
-        $options->set('isPhpEnabled', true);
+        //PHP runs only for the template owner's stored php_script (see SecureTemplate)
+        $options->set('isPhpEnabled', self::PhpScriptEnabled());
         $options->set('tempDir', $storagePath . DIRECTORY_SEPARATOR . 'tmp');
         $options->set('fontDir', $storagePath . DIRECTORY_SEPARATOR . 'fonts');
         $options->set('fontCache', $storagePath . DIRECTORY_SEPARATOR . 'tmpfonts');
@@ -91,7 +136,6 @@ class pdf extends AnywhereView
     public function update($id_pdf)
     {
         $data['id_pdf'] = $id_pdf;
-        $data['api_key'] = pdfContracts::GetApiKeyById($id_pdf);
 
         return $data;
     }
@@ -109,7 +153,6 @@ class pdf extends AnywhereView
     public function html($id_pdf)
     {
         $data['id_pdf'] = $id_pdf;
-        $data['api_key'] = pdfContracts::GetApiKeyById($id_pdf);
 
         return $data;
     }
@@ -127,7 +170,6 @@ class pdf extends AnywhereView
     public function style($id_pdf)
     {
         $data['id_pdf'] = $id_pdf;
-        $data['api_key'] = pdfContracts::GetApiKeyById($id_pdf);
 
         return $data;
     }
@@ -152,7 +194,7 @@ class pdf extends AnywhereView
         $this->cssexternal = $pdfRender['css_external'];
 
         $script = $pdfRender['php_script'];
-        $php_script = $this->php_head . $script . $this->php_tail;
+        $php_script = ""; //owner php_script is injected after sanitizing, see SecureTemplate()
 
         $htmlFactory = $this->head . $this->css . $this->middle . $php_script . $this->cssexternal . $this->html . $this->tail;
 
@@ -167,7 +209,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($template);
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
         $this->dompdf->render();
 
         header("Cache-Control: no-cache");
@@ -205,7 +247,7 @@ class pdf extends AnywhereView
         $this->requesturl = $pdfRender['request_url'];
 
         $script = $pdfRender['php_script'];
-        $php_script = $this->php_head . $script . $this->php_tail;
+        $php_script = ""; //owner php_script is injected after sanitizing, see SecureTemplate()
 
         $htmlFactory = $this->head . $this->css . $this->middle . $php_script . $this->cssexternal . $this->html . $this->tail;
 
@@ -230,7 +272,7 @@ class pdf extends AnywhereView
                 header('Content-Type: application/json');
                 die(json_encode($data));
             }
-            $fetch = file_get_contents($this->requesturl);
+            $fetch = \plugins\SafeFetch::Get($this->requesturl);
             if (!$fetch) {
                 $data['status'] = 'failed';
                 $data['reason'] = 'url return zero data.';
@@ -262,7 +304,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($template);
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
         $this->dompdf->render();
 
         //save logs
@@ -310,7 +352,7 @@ class pdf extends AnywhereView
         $this->requesturl = $pdfRender['request_url'];
 
         $script = $pdfRender['php_script'];
-        $php_script = $this->php_head . $script . $this->php_tail;
+        $php_script = ""; //owner php_script is injected after sanitizing, see SecureTemplate()
 
         $htmlFactory = $this->head . $this->css . $this->middle . $php_script . $this->cssexternal . $this->html . $this->tail;
 
@@ -337,7 +379,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($template);
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
         $this->dompdf->render();
 
         if ($this->outputmode == 'Inline') {
@@ -358,7 +400,6 @@ class pdf extends AnywhereView
     public function timeline($id_pdf)
     {
         $data['id_pdf'] = $id_pdf;
-        $data['api_key'] = pdfContracts::GetApiKeyById($id_pdf);
 
         return $data;
     }

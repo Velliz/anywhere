@@ -28,9 +28,6 @@ class log_excel extends Service
         if ($param['excel_id'] === '') {
             throw new Exception($this->say('EXCEL_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['json_data'] === '') {
             throw new Exception($this->say('JSON_DATA_REQUIRED'));
         }
@@ -46,7 +43,7 @@ class log_excel extends Service
         $log_excel->cuid = $this->user['id'];
 
         $log_excel->excel_id = $param['excel_id'];
-        $log_excel->user_id = $param['user_id'];
+        $log_excel->user_id = $this->user['id'];
         $log_excel->json_data = $param['json_data'];
         $log_excel->processing_time = $param['processing_time'];
 
@@ -78,9 +75,6 @@ class log_excel extends Service
         if ($param['excel_id'] === '') {
             throw new Exception($this->say('EXCEL_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['json_data'] === '') {
             throw new Exception($this->say('JSON_DATA_REQUIRED'));
         }
@@ -92,11 +86,12 @@ class log_excel extends Service
 
         //update
         $log_excel = new \plugins\model\primary\log_excel($id);
+        $this->AuthorizeOwner($log_excel);
         $log_excel->modified = $this->GetServerDateTime();
         $log_excel->muid = $this->user['id'];
 
         $log_excel->excel_id = $param['excel_id'];
-        $log_excel->user_id = $param['user_id'];
+        $log_excel->user_id = $this->user['id'];
         $log_excel->json_data = $param['json_data'];
         $log_excel->processing_time = $param['processing_time'];
 
@@ -123,6 +118,7 @@ class log_excel extends Service
     public function delete($id = '')
     {
         $log_excel = new \plugins\model\primary\log_excel($id);
+        $this->AuthorizeOwner($log_excel);
         $log_excel->modified = $this->GetServerDateTime();
         $log_excel->muid = $this->user['id'];
 
@@ -138,6 +134,7 @@ class log_excel extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -145,9 +142,7 @@ class log_excel extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['excel_id'])) {
             $keyword['excel_id'] = $param['excel_id'];
         }
@@ -176,6 +171,7 @@ class log_excel extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -183,9 +179,7 @@ class log_excel extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['excel_id'])) {
             $keyword['excel_id'] = $param['excel_id'];
         }
@@ -215,6 +209,7 @@ class log_excel extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -235,10 +230,12 @@ class log_excel extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $log_excel = new \plugins\model\primary\log_excel($id);
+        $this->AuthorizeOwner($log_excel);
 
         //response
         $data['log_excel'] = [

@@ -45,7 +45,6 @@ class word extends AnywhereView
     public function update($id_word)
     {
         $data['id_word'] = $id_word;
-        $data['api_key'] = wordContracts::GetApiKeyById($id_word);
 
         return $data;
     }
@@ -63,7 +62,6 @@ class word extends AnywhereView
     public function html($id_word)
     {
         $data['id_word'] = $id_word;
-        $data['api_key'] = wordContracts::GetApiKeyById($id_word);
 
         return $data;
 
@@ -82,7 +80,6 @@ class word extends AnywhereView
     public function style($id_word)
     {
         $data['id_word'] = $id_word;
-        $data['api_key'] = wordContracts::GetApiKeyById($id_word);
 
         return $data;
     }
@@ -311,7 +308,6 @@ class word extends AnywhereView
     public function timeline($id_word)
     {
         $data['id_word'] = $id_word;
-        $data['api_key'] = wordContracts::GetApiKeyById($id_word);
 
         return $data;
     }

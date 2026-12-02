@@ -1,0 +1,48 @@
+# Local Docker test of Anywhere against the MariaDB running on this machine.
+#
+#   1. add DOCKER_DB_PASS=<password of the anywhere_app DB user> to .env
+#   2. docker compose up --build
+#   3. open http://localhost:8080
+#
+# Settings come from .env (env_file). The values under `environment` override
+# them for the container only, so .env keeps working for Laragon.
+
+services:
+  app:
+    build: .
+    image: anywhere:local
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file:
+      - .env
+    environment:
+      # the host machine as seen from the container (Laragon MariaDB)
+      DB_HOST: ${DOCKER_DB_HOST:-host.docker.internal}
+      DB_PORT: ${DOCKER_DB_PORT:-3306}
+      # root is only allowed from localhost: use a dedicated, limited account
+      DB_USER: ${DOCKER_DB_USER:-anywhere_app}
+      DB_PASS: ${DOCKER_DB_PASS:?set DOCKER_DB_PASS in .env (password of the anywhere_app DB user)}
+      MEMCACHED_IP: host.docker.internal
+      # owner php_script in PDF templates (letterheads, page numbers)
+      PDF_PHP_SCRIPT: ${PDF_PHP_SCRIPT:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # runtime-writable directories only; application code stays read-only to php-fpm
+      - storage-tmp:/var/www/html/storage/tmp
+      - storage-fonts:/var/www/html/storage/fonts
+      - storage-tmpfonts:/var/www/html/storage/tmpfonts
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  storage-tmp:
+  storage-fonts:
+  storage-tmpfonts:

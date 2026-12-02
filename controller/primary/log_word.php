@@ -31,9 +31,6 @@ class log_word extends Service
         if ($param['word_id'] === '') {
             throw new Exception($this->say('WORD_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['sent_at'] === '') {
             throw new Exception($this->say('SENT_AT_REQUIRED'));
         }
@@ -54,7 +51,7 @@ class log_word extends Service
         $log_word = new \plugins\model\primary\log_word();
         $log_word->id = $param['id'];
         $log_word->word_id = $param['word_id'];
-        $log_word->user_id = $param['user_id'];
+        $log_word->user_id = $this->user['id'];
         $log_word->sent_at = $param['sent_at'];
         $log_word->json_data = $param['json_data'];
         $log_word->creator_info = $param['creator_info'];
@@ -95,9 +92,6 @@ class log_word extends Service
         if ($param['word_id'] === '') {
             throw new Exception($this->say('WORD_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['sent_at'] === '') {
             throw new Exception($this->say('SENT_AT_REQUIRED'));
         }
@@ -116,9 +110,10 @@ class log_word extends Service
 
         //update
         $log_word = new \plugins\model\primary\log_word($id);
+        $this->AuthorizeOwner($log_word);
         $log_word->id = $param['id'];
         $log_word->word_id = $param['word_id'];
-        $log_word->user_id = $param['user_id'];
+        $log_word->user_id = $this->user['id'];
         $log_word->sent_at = $param['sent_at'];
         $log_word->json_data = $param['json_data'];
         $log_word->creator_info = $param['creator_info'];
@@ -150,6 +145,7 @@ class log_word extends Service
     public function delete($id = '')
     {
         $log_word = new \plugins\model\primary\log_word($id);
+        $this->AuthorizeOwner($log_word);
 
         //delete logic here
 
@@ -161,14 +157,13 @@ class log_word extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['word_id'])) {
             $keyword['word_id'] = $param['word_id'];
         }
@@ -197,6 +192,7 @@ class log_word extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -204,9 +200,7 @@ class log_word extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['word_id'])) {
             $keyword['word_id'] = $param['word_id'];
         }
@@ -236,6 +230,7 @@ class log_word extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -256,10 +251,12 @@ class log_word extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $log_word = new \plugins\model\primary\log_word($id);
+        $this->AuthorizeOwner($log_word);
 
         //response
         $data['log_word'] = [

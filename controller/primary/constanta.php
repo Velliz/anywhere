@@ -79,6 +79,7 @@ class constanta extends Service
 
         //update
         $constanta = new \plugins\model\primary\constanta($id);
+        $this->AuthorizeOwner($constanta);
         $constanta->modified = $this->GetServerDateTime();
         $constanta->muid = $this->user['id'];
 
@@ -107,6 +108,7 @@ class constanta extends Service
     public function delete($id = '')
     {
         $constanta = new \plugins\model\primary\constanta($id);
+        $this->AuthorizeOwner($constanta);
         $constanta->modified = $this->GetServerDateTime();
         $constanta->muid = $this->user['id'];
 
@@ -122,6 +124,7 @@ class constanta extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -129,9 +132,7 @@ class constanta extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\constantaContracts::SearchDataPagination($keyword);
     }
@@ -139,6 +140,7 @@ class constanta extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -146,9 +148,7 @@ class constanta extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['constanta'] = \model\primary\constantaContracts::SearchData($keyword);
         return $data;
@@ -157,6 +157,7 @@ class constanta extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -172,10 +173,12 @@ class constanta extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $constanta = new \plugins\model\primary\constanta($id);
+        $this->AuthorizeOwner($constanta);
 
         //response
         $data['constanta'] = [

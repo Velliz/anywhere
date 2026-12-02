@@ -22,6 +22,9 @@ class status extends Service
      */
     public function create()
     {
+        //status rows are plan tiers (limitations); never writable through the API
+        throw new Exception('Status records are managed by the administrator in the database.');
+
         $param = Request::JsonBody();
 
         //validations: empty check
@@ -67,6 +70,8 @@ class status extends Service
      */
     public function update($id = '')
     {
+        throw new Exception('Status records are managed by the administrator in the database.');
+
         $param = Request::JsonBody();
 
         //validations: empty check
@@ -112,6 +117,8 @@ class status extends Service
      */
     public function delete($id = '')
     {
+        throw new Exception('Status records are managed by the administrator in the database.');
+
         $status = new \plugins\model\primary\status($id);
         $status->modified = $this->GetServerDateTime();
         $status->muid = $this->user['id'];
@@ -128,16 +135,13 @@ class status extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
         $keyword = [];
 
-        $param = Request::JsonBody();
-        //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        //status rows are global plan tiers, no per-user filter
 
         return \model\primary\statusContracts::SearchDataPagination($keyword);
     }
@@ -145,16 +149,13 @@ class status extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
         $keyword = [];
 
-        $param = Request::JsonBody();
-        //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        //status rows are global plan tiers, no per-user filter
 
         $data['status'] = \model\primary\statusContracts::SearchData($keyword);
         return $data;
@@ -163,13 +164,13 @@ class status extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
         $keyword = [];
 
-        //post addition filter here
-        $keyword['user_id'] = $this->user['id'];
+        //status rows are global plan tiers, no per-user filter
 
         return \model\primary\statusContracts::GetDataTable($keyword);
     }
@@ -178,6 +179,7 @@ class status extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {

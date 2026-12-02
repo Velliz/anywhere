@@ -66,7 +66,7 @@ class log_wordContracts extends log_word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM log_word WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class log_wordContracts extends log_word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, word_id, user_id, sent_at, json_data, creator_info, processing_time
@@ -110,7 +110,7 @@ class log_wordContracts extends log_word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -148,7 +148,7 @@ class log_wordContracts extends log_word implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, str_replace("'", "\'", $values));
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

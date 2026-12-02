@@ -81,6 +81,7 @@ class word extends Service
 
         //update
         $word = new \plugins\model\primary\word($id);
+        $this->AuthorizeOwner($word);
         $word->modified = $this->GetServerDateTime();
         $word->muid = $this->user['id'];
 
@@ -113,6 +114,7 @@ class word extends Service
     public function delete($id = '')
     {
         $word = new \plugins\model\primary\word($id);
+        $this->AuthorizeOwner($word);
         $word->modified = $this->GetServerDateTime();
         $word->muid = $this->user['id'];
 
@@ -128,6 +130,7 @@ class word extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -135,9 +138,7 @@ class word extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return wordContracts::SearchDataPagination($keyword);
     }
@@ -148,9 +149,7 @@ class word extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['word'] = wordContracts::SearchData($keyword);
     }
@@ -174,10 +173,12 @@ class word extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $word = new \plugins\model\primary\word($id);
+        $this->AuthorizeOwner($word);
 
         //response
         $data['word'] = [
@@ -196,6 +197,7 @@ class word extends Service
      * @param $id
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function update_word_template($id = '')
     {
@@ -205,6 +207,7 @@ class word extends Service
         }
 
         $word = new \plugins\model\primary\word($id);
+        $this->AuthorizeOwner($word);
         $word->modified = $this->GetServerDateTime();
         $word->muid = $this->user['id'];
 
@@ -228,10 +231,12 @@ class word extends Service
      * @param $id
      * @return void
      * @throws Exception
+     * #Auth bearer true
      */
     public function download_word_template($id)
     {
         $word = new \plugins\model\primary\word($id);
+        $this->AuthorizeOwner($word);
 
         header("Content-Description: File Transfer");
         header("Content-Disposition: attachment; filename={$word->word_name}.docx");
