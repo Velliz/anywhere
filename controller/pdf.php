@@ -79,9 +79,10 @@ class pdf extends AnywhereView
      *
      * @param string $template rendered html (template + data)
      * @param string|null $script stored php_script of the template owner
+     * @param mixed $data template data; fills {!key} inside the script's string literals
      * @return string
      */
-    private function SecureTemplate($template, $script)
+    private function SecureTemplate($template, $script, $data = [])
     {
         do {
             $previous = $template;
@@ -96,6 +97,7 @@ class pdf extends AnywhereView
             return $template;
         }
 
+        $script = \plugins\PteScript::Bind($script, $data);
         $php = $this->php_head . $script . $this->php_tail;
         $pos = stripos($template, '<body>');
         if ($pos === false) {
@@ -200,7 +202,9 @@ class pdf extends AnywhereView
 
         $render = new Pte(false);
 
-        $render->SetValue(json_decode($this->requestsample, true));
+        $coreData = json_decode($this->requestsample, true);
+
+        $render->SetValue($coreData);
         $render->SetHtml($htmlFactory, true);
         $template = $render->Output($this);
 
@@ -209,7 +213,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script, $coreData));
         $this->dompdf->render();
 
         header("Cache-Control: no-cache");
@@ -304,7 +308,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script, $coreData));
         $this->dompdf->render();
 
         //save logs
@@ -379,7 +383,7 @@ class pdf extends AnywhereView
         }
 
         $this->dompdf->setPaper($this->paper, $this->orientation);
-        $this->dompdf->loadHtml($this->SecureTemplate($template, $script));
+        $this->dompdf->loadHtml($this->SecureTemplate($template, $script, $coreData));
         $this->dompdf->render();
 
         if ($this->outputmode == 'Inline') {
