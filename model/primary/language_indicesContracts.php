@@ -66,7 +66,7 @@ class language_indicesContracts extends language_indices implements ModelContrac
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM language_indices WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class language_indicesContracts extends language_indices implements ModelContrac
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, user_id, app_name, identifier, variables, texts
@@ -110,7 +110,7 @@ class language_indicesContracts extends language_indices implements ModelContrac
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -147,7 +147,7 @@ class language_indicesContracts extends language_indices implements ModelContrac
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

@@ -34,7 +34,7 @@ class convert extends Service
         $options = new Options();
         $options->set('isRemoteEnabled', true);
         $options->set('isHtml5ParserEnabled', true);
-        $options->set('isPhpEnabled', true);
+        $options->set('isPhpEnabled', false);
         $this->dompdf = new Dompdf($options);
     }
 

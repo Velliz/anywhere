@@ -10,6 +10,33 @@ require 'vendor/autoload.php';
 $dotenv = Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
 
+//pukoframework Paginations/DataTables concatenate these request values into SQL
+//(LIMIT, ORDER BY, LIKE); normalize them before the framework reads them.
+//Remove once fixed upstream in puko/framework.
+foreach (['page', 'length'] as $key) {
+    if (isset($_GET[$key])) {
+        $_GET[$key] = max(1, min(1000, (int)$_GET[$key]));
+    }
+}
+if (isset($_POST['start'])) {
+    $_POST['start'] = max(0, (int)$_POST['start']);
+}
+if (isset($_POST['length'])) {
+    $_POST['length'] = max(1, min(1000, (int)$_POST['length']));
+}
+if (isset($_POST['order'])) {
+    $order = is_array($_POST['order']) && isset($_POST['order'][0]) && is_array($_POST['order'][0]) ? $_POST['order'][0] : [];
+    $_POST['order'] = isset($order['column'], $order['dir'])
+        ? [['column' => (int)$order['column'], 'dir' => strtolower($order['dir']) === 'desc' ? 'desc' : 'asc']]
+        : [];
+}
+if (isset($_POST['search'])) {
+    $value = is_array($_POST['search']) && isset($_POST['search']['value']) && is_string($_POST['search']['value'])
+        ? $_POST['search']['value'] : '';
+    //the framework only escapes ' as \' which a backslash defeats: drop both
+    $_POST['search'] = ['value' => str_replace(["\\", "'", "\0"], '', $value)];
+}
+
 $protocol = 'http';
 if (isset($_SERVER['HTTPS'])) {
     $protocol = 'https';
@@ -26,8 +53,8 @@ if (isset($_SERVER['HTTPS'])) {
     }
 }
 
+//auth uses the Authorization header (not cookies), so credentials are never needed cross-origin
 header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: OPTIONS, GET, POST");
 header("Access-Control-Allow-Headers: Content-Type, Depth, User-Agent, Cache-Control, Authorization, If-Modified-Since, X-File-Size, X-Requested-With, X-File-Name, X-Permissions, X-Agen");
 

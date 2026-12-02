@@ -70,7 +70,7 @@ class constantaContracts extends constanta implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM constanta WHERE dflag = 0 %s;", $strings);
@@ -97,7 +97,7 @@ class constantaContracts extends constanta implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT c.id, c.user_id, c.unique_key, c.constanta_val,
@@ -119,7 +119,7 @@ class constantaContracts extends constanta implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -157,7 +157,7 @@ class constantaContracts extends constanta implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

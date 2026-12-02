@@ -21,11 +21,41 @@ class users extends Service
     use UserBearerData;
 
     /**
+     * ALLOW_REGISTER comes from the environment as a string ("1", "true", "0", ...)
+     * @return bool
+     */
+    private function RegistrationAllowed()
+    {
+        return filter_var($this->GetAppConstant('ALLOW_REGISTER'), FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
+     * Users may only read or change their own account.
+     * @param $id
+     * @return \plugins\model\primary\users
+     * @throws Exception
+     */
+    private function OwnAccount($id)
+    {
+        $uid = (int)$this->user['id'];
+        if ($uid === 0 || (string)$id !== (string)$uid) {
+            http_response_code(403);
+            throw new Exception('Forbidden');
+        }
+        $users = new \plugins\model\primary\users($uid);
+        if ((int)$users->id === 0 || (int)$users->dflag === 1) {
+            http_response_code(403);
+            throw new Exception('Forbidden');
+        }
+        return $users;
+    }
+
+    /**
      * @throws Exception
      */
     public function create()
     {
-        if ((int)$this->GetAppConstant('ALLOW_REGISTER') !== 1) {
+        if (!$this->RegistrationAllowed()) {
             throw new Exception($this->say('REGISTRATION_MAINTENANCE'));
         }
 
@@ -46,9 +76,23 @@ class users extends Service
         }
 
         //validations: customize here
+        foreach (['name', 'username', 'email', 'password'] as $field) {
+            if (!isset($param[$field]) || !is_string($param[$field]) || trim($param[$field]) === '') {
+                throw new Exception($this->say(strtoupper($field) . '_REQUIRED'));
+            }
+        }
         $param['name'] = trim($param['name']);
         $param['username'] = trim($param['username']);
         $param['email'] = trim($param['email']);
+        if (!preg_match('/^[A-Za-z0-9_.-]{3,64}$/', $param['username'])) {
+            throw new Exception('Username may only contain letters, numbers, dot, dash and underscore (3-64 chars).');
+        }
+        if (filter_var($param['email'], FILTER_VALIDATE_EMAIL) === false) {
+            throw new Exception('Invalid email address.');
+        }
+        if (strlen($param['password']) < 8) {
+            throw new Exception('Password must be at least 8 characters.');
+        }
 
         //duplication check
         $username = usersContracts::GetDataSizeWhere([
@@ -73,10 +117,10 @@ class users extends Service
         $users->username = $param['username'];
         $users->email = $param['email'];
 
-        $users->api_key = md5($users->username . $users->email);
+        $users->api_key = bin2hex(random_bytes(32));
         $users->status_id = 1;
 
-        $users->password = md5($param['password']);
+        $users->password = password_hash($param['password'], PASSWORD_DEFAULT);
 
         $users->save();
 
@@ -101,24 +145,31 @@ class users extends Service
      */
     public function update($id = '')
     {
-        if ($this->GetAppConstant('ALLOW_REGISTER') !== true) {
+        if (!$this->RegistrationAllowed()) {
             throw new Exception($this->say('REGISTRATION_MAINTENANCE'));
         }
+
+        $users = $this->OwnAccount($id);
 
         $param = Request::JsonBody();
 
         //validations: empty check
-        if ($param['name'] === '') {
+        if (!isset($param['name']) || !is_string($param['name']) || trim($param['name']) === '') {
             throw new Exception($this->say('NAME_REQUIRED'));
         }
-        if ($param['email'] === '') {
+        if (!isset($param['email']) || !is_string($param['email']) || trim($param['email']) === '') {
             throw new Exception($this->say('EMAIL_REQUIRED'));
         }
 
         //validations: customize here
+        if (filter_var(trim($param['email']), FILTER_VALIDATE_EMAIL) === false) {
+            throw new Exception('Invalid email address.');
+        }
+        if (trim($param['email']) !== $users->email && usersContracts::GetDataSizeWhere(['email' => trim($param['email'])]) > 0) {
+            throw new Exception($this->say('EMAIL_EXIST', [$users->username]));
+        }
 
         //update
-        $users = new \plugins\model\primary\users($id);
         $users->modified = $this->GetServerDateTime();
         $users->muid = $this->user['id'];
 
@@ -147,11 +198,11 @@ class users extends Service
      */
     public function delete($id = '')
     {
-        if ($this->GetAppConstant('ALLOW_REGISTER') !== true) {
+        if (!$this->RegistrationAllowed()) {
             throw new Exception($this->say('REGISTRATION_MAINTENANCE'));
         }
 
-        $users = new \plugins\model\primary\users($id);
+        $users = $this->OwnAccount($id);
         $users->modified = $this->GetServerDateTime();
         $users->muid = $this->user['id'];
 
@@ -167,16 +218,14 @@ class users extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
         $keyword = [];
 
-        $param = Request::JsonBody();
-        //post addition filter here
-        if (isset($param['status_id'])) {
-            $keyword['status_id'] = $param['status_id'];
-        }
+        //users can only ever see their own account
+        $keyword['id'] = $this->user['id'];
 
         return \model\primary\usersContracts::SearchDataPagination($keyword);
     }
@@ -184,16 +233,14 @@ class users extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
         $keyword = [];
 
-        $param = Request::JsonBody();
-        //post addition filter here
-        if (isset($param['status_id'])) {
-            $keyword['status_id'] = $param['status_id'];
-        }
+        //users can only ever see their own account
+        $keyword['id'] = $this->user['id'];
 
         $data['users'] = \model\primary\usersContracts::SearchData($keyword);
         return $data;
@@ -202,16 +249,14 @@ class users extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
         $keyword = [];
 
-        //post addition filter here
-        $status_id = Request::Post('status_id', '');
-        if ($status_id !== '') {
-            $keyword['status_id'] = $status_id;
-        }
+        //users can only ever see their own account
+        $keyword['id'] = $this->user['id'];
 
         return \model\primary\usersContracts::GetDataTable($keyword);
     }
@@ -220,10 +265,11 @@ class users extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
-        $users = new \plugins\model\primary\users($id);
+        $users = $this->OwnAccount($id);
 
         //response
         $data['users'] = [
@@ -245,16 +291,17 @@ class users extends Service
     public function login()
     {
         $param = Request::JsonBody();
-        if ($param['username'] === '') {
+        if (!isset($param['username']) || !is_string($param['username']) || $param['username'] === '') {
             throw new Exception($this->say('USERNAME_REQUIRED'));
         }
-        if ($param['password'] === '') {
+        if (!isset($param['password']) || !is_string($param['password']) || $param['password'] === '') {
             throw new Exception($this->say('PASSWORD_REQUIRED'));
         }
 
+        //plain password: AnywhereAuthenticator verifies it against the stored hash
         $login = Bearer::Get(AnywhereAuthenticator::Instance())->Login(
             $param['username'],
-            md5($param['password'])
+            $param['password']
         );
 
         if (!$login) {

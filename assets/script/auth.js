@@ -18,7 +18,14 @@ $(function () {
             $('.auth-name').html(data.user.name);
             $('.auth-status').html(data.user.status.status);
             $('.auth-limitations').html(data.user.status.limitations);
-            $('.auth-api_key').html(data.user.api_key);
+            $('.auth-api_key').text(data.user.api_key);
+
+            //pages read the api_key from the session instead of the server markup
+            let storedKey = localStorage.getItem('api_key');
+            localStorage.setItem('api_key', data.user.api_key);
+            if (storedKey !== data.user.api_key && $('input[name=api_key]').length > 0) {
+                location.reload();
+            }
         },
         function (xhr, result) {
             NProgress.done();

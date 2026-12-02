@@ -1,7 +1,7 @@
 {!css(<link href="assets/styles/word/update.css" rel="stylesheet">)}
 
 <input type="hidden" name="id" value="{!id_word}">
-<input type="hidden" name="api_key" value="{!api_key}">
+<input type="hidden" name="api_key" value="">
 
 <nav class="navbar navbar-custom navbar-fixed-top">
     <div class="container">
@@ -68,12 +68,12 @@
         </div>
 
         <div class="form-group">
-            <a target="_blank" href="{!url()}word/coderender/{!api_key}/{!id_word}" class="btn btn-primary">Buka contoh hasil .docx</a>
+            <a data-api-key target="_blank" href="{!url()}word/coderender/__API_KEY__/{!id_word}" class="btn btn-primary">Buka contoh hasil .docx</a>
         </div>
 
         <div class="alert alert-info text-center">
             <p><b>API URL</b></p>
-            <p><a target="_blank" href="{!url()}word/render/{!api_key}/{!id_word}">{!url()}word/render/{!api_key}/{!id_word}</a></p>
+            <p><a data-api-key target="_blank" href="{!url()}word/render/__API_KEY__/{!id_word}">{!url()}word/render/__API_KEY__/{!id_word}</a></p>
         </div>
 
         <button name="submit" type="submit">Simpan konfigurasi</button>

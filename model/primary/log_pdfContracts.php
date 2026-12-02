@@ -66,7 +66,7 @@ class log_pdfContracts extends log_pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM log_pdf WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class log_pdfContracts extends log_pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, pdf_id, user_id, sent_at, json_data, creator_info, processing_time
@@ -110,7 +110,7 @@ class log_pdfContracts extends log_pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -148,7 +148,7 @@ class log_pdfContracts extends log_pdf implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 

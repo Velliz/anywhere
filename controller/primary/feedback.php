@@ -104,6 +104,7 @@ class feedback extends Service
 
         //update
         $feedback = new \plugins\model\primary\feedback($id);
+        $this->AuthorizeOwner($feedback);
         $feedback->modified = $this->GetServerDateTime();
         $feedback->muid = $this->user['id'];
 
@@ -139,6 +140,7 @@ class feedback extends Service
     public function delete($id = '')
     {
         $feedback = new \plugins\model\primary\feedback($id);
+        $this->AuthorizeOwner($feedback);
         $feedback->modified = $this->GetServerDateTime();
         $feedback->muid = $this->user['id'];
 
@@ -154,6 +156,7 @@ class feedback extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -161,9 +164,7 @@ class feedback extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\feedbackContracts::SearchDataPagination($keyword);
     }
@@ -171,6 +172,7 @@ class feedback extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -178,9 +180,7 @@ class feedback extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['feedback'] = \model\primary\feedbackContracts::SearchData($keyword);
         return $data;
@@ -189,6 +189,7 @@ class feedback extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -204,10 +205,12 @@ class feedback extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $feedback = new \plugins\model\primary\feedback($id);
+        $this->AuthorizeOwner($feedback);
 
         //response
         $data['feedback'] = [

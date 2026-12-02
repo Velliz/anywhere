@@ -140,6 +140,7 @@ class mail extends Service
 
         //update
         $mail = new \plugins\model\primary\mail($id);
+        $this->AuthorizeOwner($mail);
         $mail->modified = $this->GetServerDateTime();
         $mail->muid = $this->user['id'];
 
@@ -200,6 +201,7 @@ class mail extends Service
     public function delete($id = '')
     {
         $mail = new \plugins\model\primary\mail($id);
+        $this->AuthorizeOwner($mail);
         $mail->modified = $this->GetServerDateTime();
         $mail->muid = $this->user['id'];
 
@@ -223,9 +225,7 @@ class mail extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\mailContracts::SearchDataPagination($keyword);
     }
@@ -241,9 +241,7 @@ class mail extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['mail'] = \model\primary\mailContracts::SearchData($keyword);
         return $data;
@@ -273,6 +271,7 @@ class mail extends Service
     public function read($id = '')
     {
         $mail = new \plugins\model\primary\mail($id);
+        $this->AuthorizeOwner($mail);
 
         //response
         $data['mail'] = [
@@ -313,6 +312,7 @@ class mail extends Service
         }
 
         $mail = new \plugins\model\primary\mail($id);
+        $this->AuthorizeOwner($mail);
         $mail->modified = $this->GetServerDateTime();
         $mail->muid = $this->user['id'];
 
@@ -359,6 +359,7 @@ class mail extends Service
         }
 
         $mail = new \plugins\model\primary\mail($id);
+        $this->AuthorizeOwner($mail);
         $mail->modified = $this->GetServerDateTime();
         $mail->muid = $this->user['id'];
 

@@ -159,6 +159,7 @@ class digital_sign_users extends Service
 
         //update
         $digital_sign_users = new \plugins\model\primary\digital_sign_users($id);
+        $this->AuthorizeOwner($digital_sign_users);
         $digital_sign_users->modified = $this->GetServerDateTime();
         $digital_sign_users->muid = $this->user['id'];
 
@@ -226,6 +227,7 @@ class digital_sign_users extends Service
     public function delete($id = '')
     {
         $digital_sign_users = new \plugins\model\primary\digital_sign_users($id);
+        $this->AuthorizeOwner($digital_sign_users);
         $digital_sign_users->modified = $this->GetServerDateTime();
         $digital_sign_users->muid = $this->user['id'];
 
@@ -241,6 +243,7 @@ class digital_sign_users extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -248,9 +251,7 @@ class digital_sign_users extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\digital_sign_usersContracts::SearchDataPagination($keyword);
     }
@@ -258,6 +259,7 @@ class digital_sign_users extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -265,9 +267,7 @@ class digital_sign_users extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['digital_sign_users'] = \model\primary\digital_sign_usersContracts::SearchData($keyword);
         return $data;
@@ -276,6 +276,7 @@ class digital_sign_users extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -291,10 +292,12 @@ class digital_sign_users extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $digital_sign_users = new \plugins\model\primary\digital_sign_users($id);
+        $this->AuthorizeOwner($digital_sign_users);
 
         $date_of_birth = DateTime::createFromFormat('Y-m-d', $digital_sign_users->date_of_birth);
         if ($date_of_birth instanceof DateTime) {

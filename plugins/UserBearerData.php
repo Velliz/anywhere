@@ -45,4 +45,23 @@ trait UserBearerData
         }
     }
 
+    /**
+     * Ensure the loaded record exists, is not deleted and belongs to the
+     * authenticated user.
+     *
+     * @param object $record model instance with id, user_id and dflag
+     * @throws Exception
+     */
+    protected function AuthorizeOwner($record)
+    {
+        $uid = isset($this->user['id']) ? (int)$this->user['id'] : 0;
+        if ($uid === 0
+            || (int)$record->id === 0
+            || (int)$record->dflag === 1
+            || (int)$record->user_id !== $uid) {
+            http_response_code(403);
+            throw new Exception('Forbidden');
+        }
+    }
+
 }

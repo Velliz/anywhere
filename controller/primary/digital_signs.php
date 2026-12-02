@@ -112,6 +112,7 @@ class digital_signs extends Service
 
         //update
         $digital_signs = new \plugins\model\primary\digital_signs($id);
+        $this->AuthorizeOwner($digital_signs);
         $digital_signs->modified = $this->GetServerDateTime();
         $digital_signs->muid = $this->user['id'];
 
@@ -149,6 +150,7 @@ class digital_signs extends Service
     public function delete($id = '')
     {
         $digital_signs = new \plugins\model\primary\digital_signs($id);
+        $this->AuthorizeOwner($digital_signs);
         $digital_signs->modified = $this->GetServerDateTime();
         $digital_signs->muid = $this->user['id'];
 
@@ -164,6 +166,7 @@ class digital_signs extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -171,9 +174,7 @@ class digital_signs extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['ds.user_id'] = $param['user_id'];
-        }
+        $keyword['ds.user_id'] = $this->user['id'];
 
         return \model\primary\digital_signsContracts::SearchDataPagination($keyword);
     }
@@ -181,6 +182,7 @@ class digital_signs extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -188,9 +190,7 @@ class digital_signs extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['ds.user_id'] = $param['user_id'];
-        }
+        $keyword['ds.user_id'] = $this->user['id'];
 
         $data['digital_signs'] = \model\primary\digital_signsContracts::SearchData($keyword);
         return $data;
@@ -199,6 +199,7 @@ class digital_signs extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -219,10 +220,12 @@ class digital_signs extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $digital_signs = new \plugins\model\primary\digital_signs($id);
+        $this->AuthorizeOwner($digital_signs);
 
         //response
         $data['digital_signs'] = [

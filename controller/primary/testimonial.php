@@ -102,6 +102,7 @@ class testimonial extends Service
 
         //update
         $testimonial = new \plugins\model\primary\testimonial($id);
+        $this->AuthorizeOwner($testimonial);
         $testimonial->modified = $this->GetServerDateTime();
         $testimonial->muid = $this->user['id'];
 
@@ -135,6 +136,7 @@ class testimonial extends Service
     public function delete($id = '')
     {
         $testimonial = new \plugins\model\primary\testimonial($id);
+        $this->AuthorizeOwner($testimonial);
         $testimonial->modified = $this->GetServerDateTime();
         $testimonial->muid = $this->user['id'];
 
@@ -150,6 +152,7 @@ class testimonial extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -157,9 +160,7 @@ class testimonial extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\testimonialContracts::SearchDataPagination($keyword);
     }
@@ -167,6 +168,7 @@ class testimonial extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -174,9 +176,7 @@ class testimonial extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['testimonial'] = \model\primary\testimonialContracts::SearchData($keyword);
         return $data;
@@ -185,6 +185,7 @@ class testimonial extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -200,10 +201,12 @@ class testimonial extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $testimonial = new \plugins\model\primary\testimonial($id);
+        $this->AuthorizeOwner($testimonial);
 
         //response
         $data['testimonial'] = [

@@ -114,6 +114,7 @@ class images extends Service
 
         //update
         $images = new \plugins\model\primary\images($id);
+        $this->AuthorizeOwner($images);
         $images->modified = $this->GetServerDateTime();
         $images->muid = $this->user['id'];
 
@@ -177,6 +178,7 @@ class images extends Service
     public function delete($id = '')
     {
         $images = new \plugins\model\primary\images($id);
+        $this->AuthorizeOwner($images);
         $images->modified = $this->GetServerDateTime();
         $images->muid = $this->user['id'];
 
@@ -192,6 +194,7 @@ class images extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -199,9 +202,7 @@ class images extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\imagesContracts::SearchDataPagination($keyword);
     }
@@ -209,6 +210,7 @@ class images extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -216,9 +218,7 @@ class images extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['images'] = \model\primary\imagesContracts::SearchData($keyword);
         return $data;
@@ -227,6 +227,7 @@ class images extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -242,10 +243,12 @@ class images extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $images = new \plugins\model\primary\images($id);
+        $this->AuthorizeOwner($images);
 
         //response
         $data['images'] = [

@@ -96,6 +96,7 @@ class language_indices extends Service
 
         //update
         $language_indices = new \plugins\model\primary\language_indices($id);
+        $this->AuthorizeOwner($language_indices);
         $language_indices->modified = $this->GetServerDateTime();
         $language_indices->muid = $this->user['id'];
 
@@ -127,6 +128,7 @@ class language_indices extends Service
     public function delete($id = '')
     {
         $language_indices = new \plugins\model\primary\language_indices($id);
+        $this->AuthorizeOwner($language_indices);
         $language_indices->modified = $this->GetServerDateTime();
         $language_indices->muid = $this->user['id'];
         //delete logic here
@@ -141,6 +143,7 @@ class language_indices extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -148,9 +151,7 @@ class language_indices extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\language_indicesContracts::SearchDataPagination($keyword);
     }
@@ -158,6 +159,7 @@ class language_indices extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -165,9 +167,7 @@ class language_indices extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
 
         $data['language_indices'] = \model\primary\language_indicesContracts::SearchData($keyword);
         return $data;
@@ -176,6 +176,7 @@ class language_indices extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -191,10 +192,12 @@ class language_indices extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $language_indices = new \plugins\model\primary\language_indices($id);
+        $this->AuthorizeOwner($language_indices);
 
         //response
         $data['language_indices'] = [

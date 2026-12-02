@@ -26,7 +26,6 @@ class digitalsigns extends View
         $data['email'] = $dsu->email;
 
         $data['id_digitalsign_users'] = $id_digitalsign_users;
-        $data['api_key'] = digital_sign_usersContracts::GetApiKeyById($id_digitalsign_users);
 
         return $data;
     }
@@ -43,7 +42,6 @@ class digitalsigns extends View
         $data['email'] = $dsu->email;
 
         $data['id_digitalsign_users'] = $id_digitalsign_users;
-        $data['api_key'] = digital_sign_usersContracts::GetApiKeyById($id_digitalsign_users);
 
         return $data;
     }

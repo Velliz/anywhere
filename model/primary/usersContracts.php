@@ -66,7 +66,7 @@ class usersContracts extends users implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT COUNT(id) data FROM users WHERE dflag = 0 %s;", $strings);
@@ -91,7 +91,7 @@ class usersContracts extends users implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
         $sql = sprintf("SELECT id, status_id, name, username, email, api_key
@@ -110,7 +110,7 @@ class usersContracts extends users implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -147,7 +147,7 @@ class usersContracts extends users implements ModelContracts
             if ($column === '*') {
                 $strings .= $values;
             } else {
-                $strings .= sprintf(" AND (%s = '%s') ", $column, $values);
+                $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
 
@@ -174,14 +174,45 @@ class usersContracts extends users implements ModelContracts
      */
     public static function GetUser($username, $password)
     {
-        $sql = "SELECT u.*, 
-        s.status, s.limitations 
-        FROM users u 
-        LEFT JOIN status s ON (s.id = u.status_id) 
+        $sql = "SELECT u.*,
+        s.status, s.limitations
+        FROM users u
+        LEFT JOIN status s ON (s.id = u.status_id)
         WHERE (u.dflag = 0)
-        AND (u.username = @1) AND (u.password = @2) 
+        AND (u.username = @1)
         LIMIT 1;";
-        return DBI::Prepare($sql)->FirstRow($username, $password);
+        $user = DBI::Prepare($sql)->FirstRow($username);
+        if (!is_array($user) || !isset($user['password'])) {
+            return null;
+        }
+
+        $stored = (string)$user['password'];
+        if (preg_match('/^[a-f0-9]{32}$/i', $stored)) {
+            //legacy unsalted md5: verify, then upgrade to password_hash()
+            if (!hash_equals(strtolower($stored), md5($password))) {
+                return null;
+            }
+            self::SetPassword($user['id'], $password);
+        } else if (!password_verify($password, $stored)) {
+            return null;
+        } else if (password_needs_rehash($stored, PASSWORD_DEFAULT)) {
+            self::SetPassword($user['id'], $password);
+        }
+
+        unset($user['password']);
+        return $user;
+    }
+
+    /**
+     * @param $id
+     * @param $password string plain text password
+     * @throws Exception
+     */
+    public static function SetPassword($id, $password)
+    {
+        $users = new users($id);
+        $users->password = password_hash($password, PASSWORD_DEFAULT);
+        $users->modify();
     }
 
     public static function UserIdByApiKey($api_key)

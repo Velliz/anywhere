@@ -28,9 +28,6 @@ class log_images extends Service
         if ($param['images_id'] === '') {
             throw new Exception($this->say('IMAGES_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['processing_time'] === '') {
             throw new Exception($this->say('PROCESSING_TIME_REQUIRED'));
         }
@@ -42,7 +39,7 @@ class log_images extends Service
         $log_images = new \plugins\model\primary\log_images();
         $log_images->id = $param['id'];
         $log_images->images_id = $param['images_id'];
-        $log_images->user_id = $param['user_id'];
+        $log_images->user_id = $this->user['id'];
         $log_images->processing_time = $param['processing_time'];
 
 
@@ -77,9 +74,6 @@ class log_images extends Service
         if ($param['images_id'] === '') {
             throw new Exception($this->say('IMAGES_ID_REQUIRED'));
         }
-        if ($param['user_id'] === '') {
-            throw new Exception($this->say('USER_ID_REQUIRED'));
-        }
         if ($param['processing_time'] === '') {
             throw new Exception($this->say('PROCESSING_TIME_REQUIRED'));
         }
@@ -89,9 +83,10 @@ class log_images extends Service
 
         //update
         $log_images = new \plugins\model\primary\log_images($id);
+        $this->AuthorizeOwner($log_images);
         $log_images->id = $param['id'];
         $log_images->images_id = $param['images_id'];
-        $log_images->user_id = $param['user_id'];
+        $log_images->user_id = $this->user['id'];
         $log_images->processing_time = $param['processing_time'];
 
 
@@ -117,6 +112,7 @@ class log_images extends Service
     public function delete($id = '')
     {
         $log_images = new \plugins\model\primary\log_images($id);
+        $this->AuthorizeOwner($log_images);
 
         //delete logic here
 
@@ -128,6 +124,7 @@ class log_images extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -142,6 +139,7 @@ class log_images extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -157,6 +155,7 @@ class log_images extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -171,10 +170,12 @@ class log_images extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $log_images = new \plugins\model\primary\log_images($id);
+        $this->AuthorizeOwner($log_images);
 
         //response
         $data['log_images'] = [

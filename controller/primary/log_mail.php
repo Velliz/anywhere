@@ -111,6 +111,7 @@ class log_mail extends Service
 
         //update
         $log_mail = new \plugins\model\primary\log_mail($id);
+        $this->AuthorizeOwner($log_mail);
         $log_mail->modified = $this->GetServerDateTime();
         $log_mail->muid = $this->user['id'];
 
@@ -148,6 +149,7 @@ class log_mail extends Service
     public function delete($id = '')
     {
         $log_mail = new \plugins\model\primary\log_mail($id);
+        $this->AuthorizeOwner($log_mail);
         $log_mail->modified = $this->GetServerDateTime();
         $log_mail->muid = $this->user['id'];
 
@@ -163,6 +165,7 @@ class log_mail extends Service
     /**
      * @return array
      * @throws Exception
+     * #Auth bearer true
      */
     public function explore()
     {
@@ -170,9 +173,7 @@ class log_mail extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['mail_id'])) {
             $keyword['mail_id'] = $param['mail_id'];
         }
@@ -201,6 +202,7 @@ class log_mail extends Service
     /**
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function search()
     {
@@ -208,9 +210,7 @@ class log_mail extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
-        if (isset($param['user_id'])) {
-            $keyword['user_id'] = $param['user_id'];
-        }
+        $keyword['user_id'] = $this->user['id'];
         if (isset($param['mail_id'])) {
             $keyword['mail_id'] = $param['mail_id'];
         }
@@ -240,6 +240,7 @@ class log_mail extends Service
     /**
      * @return array|mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function table()
     {
@@ -260,10 +261,12 @@ class log_mail extends Service
      * @param string $id
      * @return mixed
      * @throws Exception
+     * #Auth bearer true
      */
     public function read($id = '')
     {
         $log_mail = new \plugins\model\primary\log_mail($id);
+        $this->AuthorizeOwner($log_mail);
 
         //response
         $data['log_mail'] = [

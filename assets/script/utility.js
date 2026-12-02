@@ -1,3 +1,22 @@
+//the owner's api_key is no longer rendered by the server; fill it from the
+//authenticated session (stored by auth.js) before page scripts read it
+(function () {
+    let apiKey = '';
+    try {
+        apiKey = localStorage.getItem('api_key') || '';
+    } catch (e) {
+    }
+    $('input[name=api_key]').val(apiKey);
+    $('[data-api-key]').each(function () {
+        let el = $(this);
+        let href = el.attr('href');
+        if (href) {
+            el.attr('href', href.split('__API_KEY__').join(encodeURIComponent(apiKey)));
+        }
+        el.text(el.text().split('__API_KEY__').join(apiKey));
+    });
+})();
+
 $(function () {
     let authorization = localStorage.getItem('bearer');
     if (authorization === undefined) {
