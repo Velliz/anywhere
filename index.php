@@ -6,6 +6,12 @@ use pukoframework\config\Factory;
 
 require 'vendor/autoload.php';
 
+//PhpSpreadsheet 1.x raises an E_USER_DEPRECATED notice on every new Spreadsheet,
+//which Puko's error handler turns into a 500. Release 5 needs PHP 8.1+, so opt out.
+if (!defined('PHPSPREADSHEET_SILENCE_DEPRECATION')) {
+    define('PHPSPREADSHEET_SILENCE_DEPRECATION', true);
+}
+
 //spin up environment variables
 $dotenv = Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
