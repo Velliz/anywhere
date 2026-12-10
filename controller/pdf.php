@@ -99,11 +99,13 @@ class pdf extends AnywhereView
 
         $script = \plugins\PteScript::Bind($script, $data);
         $php = $this->php_head . $script . $this->php_tail;
-        $pos = stripos($template, '<body>');
+        //dompdf 2+ applies page_text()/page_script() only to pages that already
+        //exist when the script runs, so it goes at the end of the body: by then
+        //every page is laid out and the text repeats on all of them.
+        $pos = strripos($template, '</body>');
         if ($pos === false) {
-            return $php . $template;
+            return $template . $php;
         }
-        $pos += strlen('<body>');
         return substr($template, 0, $pos) . $php . substr($template, $pos);
     }
 
