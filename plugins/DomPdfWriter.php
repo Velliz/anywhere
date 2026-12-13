@@ -18,9 +18,12 @@ class DomPdfWriter extends \PhpOffice\PhpSpreadsheet\Writer\Pdf\Dompdf
     {
         $options = new Options();
 
-        $options->set('isRemoteEnabled', true);
+        //renders uploaded spreadsheets (api/convert): images are embedded as data URIs,
+        //so nothing needs to be fetched remotely or from the local filesystem
+        $options->set('isRemoteEnabled', false);
         $options->set('isHtml5ParserEnabled', true);
         $options->set('isPhpEnabled', false);
+        $options->set('isJavascriptEnabled', false);
 
         $instance = new Dompdf($options);
 

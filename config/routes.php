@@ -44,7 +44,6 @@
             "controller" => "api\\convert",
             "function" => "topdf",
             "accept" => [
-                "GET",
                 "POST"
             ]
         ],
