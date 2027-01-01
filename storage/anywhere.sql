@@ -177,6 +177,44 @@ CREATE TABLE `language_indices`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
+-- Table structure for log_excel
+-- ----------------------------
+DROP TABLE IF EXISTS `log_excel`;
+CREATE TABLE `log_excel`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `created` datetime NOT NULL,
+  `modified` timestamp NOT NULL DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
+  `cuid` int NOT NULL,
+  `muid` int NOT NULL,
+  `dflag` tinyint(1) NOT NULL,
+  `excel_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `sent_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `json_data` longblob NOT NULL,
+  `processing_time` double NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Table structure for log_images
+-- ----------------------------
+DROP TABLE IF EXISTS `log_images`;
+CREATE TABLE `log_images`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `created` datetime NOT NULL,
+  `modified` timestamp NOT NULL DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
+  `cuid` int NOT NULL,
+  `muid` int NOT NULL,
+  `dflag` tinyint(1) NOT NULL,
+  `images_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `processing_time` double NULL DEFAULT NULL,
+  `sent_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `result_data` longblob NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
 -- Table structure for log_mail
 -- ----------------------------
 DROP TABLE IF EXISTS `log_mail`;
@@ -216,6 +254,26 @@ CREATE TABLE `log_pdf`  (
   `processing_time` double NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 4094 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Table structure for log_word
+-- ----------------------------
+DROP TABLE IF EXISTS `log_word`;
+CREATE TABLE `log_word`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `created` datetime NOT NULL,
+  `modified` timestamp NOT NULL DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
+  `cuid` int NOT NULL,
+  `muid` int NOT NULL,
+  `dflag` tinyint(1) NOT NULL,
+  `word_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `sent_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' ON UPDATE CURRENT_TIMESTAMP,
+  `json_data` longblob NOT NULL,
+  `creator_info` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL,
+  `processing_time` double NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for mail
@@ -330,5 +388,23 @@ CREATE TABLE `users`  (
   `api_key` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Table structure for word
+-- ----------------------------
+DROP TABLE IF EXISTS `word`;
+CREATE TABLE `word`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `created` datetime NOT NULL,
+  `modified` timestamp NOT NULL DEFAULT current_timestamp ON UPDATE CURRENT_TIMESTAMP,
+  `cuid` int NOT NULL,
+  `muid` int NOT NULL,
+  `dflag` tinyint(1) NOT NULL,
+  `user_id` int NOT NULL,
+  `word_name` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `word_template` longblob NULL,
+  `request_sample` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = COMPACT;
 
 SET FOREIGN_KEY_CHECKS = 1;

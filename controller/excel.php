@@ -108,6 +108,7 @@ class excel extends AnywhereView
 
         $idx = 1;
 
+        $log_data = $this->dataspecs;
         if ($this->requesttype === 'POST') {
             $data['status'] = 'success';
             if (!isset($_POST['jsondata'])) {
@@ -118,6 +119,7 @@ class excel extends AnywhereView
             }
 
             $decoded_data = (array)json_decode($_POST['jsondata'], true);
+            $log_data = $decoded_data;
             if (isset($decoded_data['tables'])) {
                 if (isset($decoded_data['header'])) {
                     $mode = 2;
@@ -183,7 +185,7 @@ class excel extends AnywhereView
                 }
             }
 
-            $idx = $idx + sizeof($this->columnspecs);
+            $idx = $idx + $this->FooterOffset();
 
             foreach ($footer as $key => $val) {
                 $shit->setCellValue("A{$idx}", $val['key']);
@@ -200,7 +202,8 @@ class excel extends AnywhereView
         $log_excel->excel_id = $excelId;
         $log_excel->user_id = $excelRender['user_id'];
         $log_excel->sent_at = $this->GetServerDateTime();
-        $log_excel->json_data = json_encode($this->dataspecs, true);
+        //with header and footer, so the history shows the same document
+        $log_excel->json_data = json_encode($log_data, true);
         $log_excel->processing_time = 0.0;
         $log_excel->save();
 
@@ -312,7 +315,7 @@ class excel extends AnywhereView
                 }
             }
 
-            $idx = $idx + sizeof($this->columnspecs);
+            $idx = $idx + $this->FooterOffset();
 
             foreach ($footer as $key => $val) {
                 $shit->setCellValue("A{$idx}", $val['key']);
@@ -440,7 +443,7 @@ class excel extends AnywhereView
                 }
             }
 
-            $idx = $idx + sizeof($this->columnspecs);
+            $idx = $idx + $this->FooterOffset();
 
             foreach ($footer as $key => $val) {
                 $shit->setCellValue("A{$idx}", $val['key']);
@@ -472,6 +475,20 @@ class excel extends AnywhereView
         $data['id_excel'] = $id_excel;
 
         return $data;
+    }
+
+    /**
+     * Rows between the column titles and the footer: below the longest column,
+     * and never closer than the number of columns (where it has always been).
+     * @return int
+     */
+    private function FooterOffset()
+    {
+        $rows = 0;
+        foreach ($this->dataspecs as $item) {
+            $rows = max($rows, sizeof($item['value']));
+        }
+        return max(sizeof($this->columnspecs), $rows + 1);
     }
 
 }

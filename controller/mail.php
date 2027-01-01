@@ -292,7 +292,14 @@ TAIL;
 
         if (isset($coreData['attachment']) && is_array($coreData['attachment'])) {
             foreach ($coreData['attachment'] as $key => $val) {
-                $this->mail->addStringAttachment(\plugins\SafeFetch::Get($val->url), $val->name);
+                $file = isset($val['url'], $val['name']) ? \plugins\SafeFetch::Get($val['url']) : false;
+                if ($file === false) {
+                    //never send the mail without a file the caller expects in it
+                    $data['status'] = 'failed';
+                    $data['reason'] = 'attachment [' . (isset($val['name']) ? $val['name'] : $key) . '] could not be downloaded.';
+                    die(json_encode($data));
+                }
+                $this->mail->addStringAttachment($file, $val['name']);
             }
         }
 

@@ -33,7 +33,17 @@ Tujuan, judul dan isi template dikirim dalam satu JSON:
 - `replyto` dan `replyname`: alamat dan nama balasan. Keduanya harus diisi bersamaan.
 - Field lain bebas, dan dipakai di template dengan tag seperti `{!nama}`.
 
-Lampiran (`attachment`) saat ini belum bisa dipakai. Sebagai gantinya, cantumkan tautan unduhan di isi email.
+Untuk melampirkan berkas, tambahkan `attachment` berisi nama dan alamat setiap berkas:
+
+```json
+{
+  "attachment": [
+    {"name": "invoice.pdf", "url": "https://example.com/invoice.pdf"}
+  ]
+}
+```
+
+Alamatnya harus memenuhi syarat di [sumber data](BASE_URL/guide#mulai). Jika salah satu berkas gagal diambil, email tidak dikirim dan nama berkasnya disebut di `reason`.
 
 ## Memanggil API
 

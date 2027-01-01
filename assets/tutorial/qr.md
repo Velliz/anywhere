@@ -8,7 +8,8 @@ QR code dibuat langsung dari alamat, tanpa login, template atau API key. Hasilny
 
 - `data` (wajib): isi QR code. Encode dulu jika memuat spasi, `&` atau berupa alamat web. Di PHP, pakai `urlencode()`.
 - `label`: teks di bawah QR code. Jika diisi, QR code berwarna biru dengan logo Anywhere di tengah.
-- `size`: artinya bergantung pada `label`.
+- `size`: artinya bergantung pada `label`, lihat di bawah.
+- `margin`: jarak kosong di tepi, 0 sampai 100. Tanpa `label` dihitung dalam kotak, dengan `label` dalam piksel.
 
 **Tanpa `label`**, `size` adalah ukuran setiap kotak kecil dalam piksel, misalnya 4 sampai 10. Jika tidak diisi, gambarnya dibuat sebesar mungkin, hampir 1024 piksel.
 

@@ -37,7 +37,7 @@ Ketik setiap penanda sekaligus dengan satu format. Jika sebagian hurufnya diberi
 }
 ```
 
-Karakter `&` dan `<` harus dikirim sebagai `&amp;` dan `&lt;`. Tanpa itu dokumen bisa gagal dibuat. Di PHP, pakai `htmlspecialchars()` pada setiap nilai.
+Nilai ditulis sebagai teks biasa. Karakter seperti `&` dan `<` boleh dikirim apa adanya.
 
 ## Memanggil API
 

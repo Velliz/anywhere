@@ -42,19 +42,19 @@
                 </thead>
                 <tbody>
                 <tr>
-                    <td>output</td>
-                    <td>jpeg|jpg|png|svg</td>
-                    <td>{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&output=jpeg</td>
-                </tr>
-                <tr>
                     <td>size</td>
-                    <td>1 hingga 100</td>
+                    <td>Tanpa label: ukuran setiap kotak, misalnya 4 hingga 10. Dengan label: lebar dalam piksel, misalnya 300 hingga 1000.</td>
                     <td>{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=9</td>
                 </tr>
                 <tr>
                     <td>margin</td>
-                    <td>1 hingga 100</td>
-                    <td>{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&margin=15</td>
+                    <td>0 hingga 100. Tanpa label dihitung dalam kotak, dengan label dalam piksel.</td>
+                    <td>{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=9&margin=4</td>
+                </tr>
+                <tr>
+                    <td>label</td>
+                    <td>Teks di bawah QR code</td>
+                    <td>{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=300&label=Anywhere</td>
                 </tr>
                 </tbody>
                 </table>

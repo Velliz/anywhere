@@ -49,7 +49,7 @@ Bungkus data dalam `tables`, lalu tambahkan `header`, `footer`, atau keduanya. N
 }
 ```
 
-**Batasan `footer`:** posisinya mengikuti jumlah kolom, bukan jumlah baris. Jika baris data sama banyak atau lebih banyak dari jumlah kolom, `footer` akan menimpa data. Untuk data yang panjang, taruh keterangan di `header`.
+`header` ditulis di atas tabel dan `footer` di bawah baris data terakhir.
 
 ## Memanggil API
 
@@ -59,5 +59,5 @@ curl "BASE_URL/excel/render/API_KEY/ID_TEMPLATE" \
   --output laporan.xlsx
 ```
 
-- Pakai metode `POST`. Pilihan `URL` belum didukung untuk spreadsheet.
+- Spreadsheet hanya menerima `POST`.
 - Nama spreadsheet paling panjang 31 karakter, karena dipakai juga sebagai nama sheet.
