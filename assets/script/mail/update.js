@@ -18,12 +18,11 @@ $(function () {
     let requestsample_editor;
     let cssexternal_editor;
 
+    page_state('loading');
     ajax_get(
         `mail/${id_mail}`,
         null,
         function (result) {
-            NProgress.done();
-
             let mail = result.mail;
 
             mailname = $('input[name=mailname]').val(mail.mail_name);
@@ -38,46 +37,18 @@ $(function () {
             cssexternal = $(`textarea[name=cssexternal]`).val(mail.css_external);
             requestsample = $(`textarea[name=requestsample]`).val(mail.request_sample);
 
-            cssexternal_editor = CodeMirror.fromTextArea(document.getElementById("cssexternal"), {
-                lineNumbers: true,
-                theme: "night",
-                name: "htmlmixed",
-                mode: "htmlmixed",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
-            requestsample_editor = CodeMirror.fromTextArea(document.getElementById("requestsample"), {
-                lineNumbers: true,
-                name: "javascript",
-                mode: "javascript",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
+            cssexternal_editor = code_editor('cssexternal', 'htmlmixed');
+            requestsample_editor = code_editor('requestsample', 'javascript');
+
+            page_state('ready');
         },
         function (xhr, error) {
-            NProgress.done();
-
-            if (error === 'error') {
-                pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-            }
+            page_state('error', ajax_message(xhr, error));
         }
     );
 
     let btn_submit = $('button[name=submit]').on('click', function () {
-        btn_submit.prop('disabled', true);
-        btn_submit.html('Menyimpan...');
+        button_loading(btn_submit, 'Menyimpan...');
         ajax_post(
             `mail/${id_mail}/update`,
             {
@@ -96,23 +67,15 @@ $(function () {
             },
             null,
             function (result) {
-                NProgress.done();
-
                 let mail = result.mail;
                 pnotify(`Template updated`, `New template "${mail.mail_name}" successfully updated!`, 'success');
 
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             },
             function (xhr, error) {
-                NProgress.done();
+                ajax_error(`Template error`, xhr, error);
 
-                if (error === 'error') {
-                    pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                }
-
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             }
         );
     });

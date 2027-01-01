@@ -13,11 +13,10 @@ $(function () {
             data: function (data) {
                 data.email = email;
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;

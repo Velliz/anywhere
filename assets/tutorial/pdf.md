@@ -23,7 +23,7 @@ To begin generating PDF documents, you'll first need to create a PDF template. S
     *   **Download:** The PDF will be downloaded as a file.
     *   *Note: If you're using AnywhereWrapper, data will automatically open directly in the browser.*
 *   **API URL (URL):** The API endpoint for making requests to generate your PDF report.
-*   **.html Designer (file):** Use this section to design the HTML layout of your PDF report. You do not need to include standard `<html>`, `<head>`, or `<body>` tags. The HTML designer adheres to the Puko Template Engine (PTE) rules, which you can learn more about [here](link-to-pte-docs).
+*   **.html Designer (file):** Use this section to design the HTML layout of your PDF report. You do not need to include standard `<html>`, `<head>`, or `<body>` tags. The HTML designer adheres to the Puko Template Engine (PTE) rules, which you can learn more about [here](https://github.com/Velliz/pte).
 *   **.css Designer (file):** Design the CSS styles for your PDF report here. This CSS will automatically be linked to your `.html` designer content.
 *   **.json Data Sample:** Provide a sample JSON data structure that corresponds to the placeholders used in your HTML template. This is invaluable for design and development.
 

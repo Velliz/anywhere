@@ -10,66 +10,47 @@ $(function () {
 
     let word_template = $('input[name=word_template]');
 
+    page_state('loading');
     ajax_get(
         `word/${id_word}`,
         null,
         function (result) {
-            NProgress.done();
-
             let word = result.word;
 
             word_name = $(`input[name=word_name]`).val(word.word_name);
             request_sample = $(`textarea[name=request_sample]`).val(word.request_sample);
 
-            requestsample_editor = CodeMirror.fromTextArea(document.getElementById("request_sample"), {
-                lineNumbers: true,
-                name: "javascript",
-                mode: "javascript",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
+            requestsample_editor = code_editor('request_sample', 'javascript');
 
             word_template.change(function (e) {
                 e.preventDefault();
-                waitingDialog.show('Processing document');
 
-                let filedata = $('input[name=word_template]').prop("files")[0];
+                let filedata = word_template.prop("files")[0];
+                if (filedata === undefined) {
+                    return;
+                }
                 let formdata = new FormData();
-
                 formdata.append('word_template', filedata);
 
-                $.ajax({
-                    url: `word/${id_word}/update/template`,
-                    type: 'POST',
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                    dataType: 'json',
-                    data: formdata,
-                    error: function (error) {
-                        waitingDialog.hide();
-                        pnotify(`Template error`, error.responseJSON.exception.message, 'error');
-                    },
-                    success: function (data) {
-                        waitingDialog.hide();
+                ajax_upload(
+                    `word/${id_word}/update/template`,
+                    formdata,
+                    'Mengunggah dokumen...',
+                    function () {
                         pnotify(`Template updated`, `New template successfully updated!`, 'success');
                         word_template.val('');
+                    },
+                    function (xhr, error) {
+                        ajax_error(`Template error`, xhr, error);
+                        word_template.val('');
                     }
-                });
+                );
             });
+
+            page_state('ready');
         },
         function (xhr, error) {
-            NProgress.done();
-
-            if (error === 'error') {
-                pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-            }
+            page_state('error', ajax_message(xhr, error));
         }
     );
 
@@ -77,8 +58,7 @@ $(function () {
 
 
     let btn_submit = $('button[name=submit]').on('click', function () {
-        btn_submit.prop('disabled', true);
-        btn_submit.html('Menyimpan...');
+        button_loading(btn_submit, 'Menyimpan...');
         ajax_post(
             `word/${id_word}/update`,
             {
@@ -87,21 +67,15 @@ $(function () {
             },
             null,
             function (result) {
-                NProgress.done();
-
                 let word = result.word;
-                pnotify(`Template updated`, `New template "${word.report_name}" successfully updated!`, 'success');
+                pnotify(`Template updated`, `New template "${word.word_name}" successfully updated!`, 'success');
 
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             },
             function (xhr, error) {
-                if (error === 'error') {
-                    pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                }
+                ajax_error(`Template error`, xhr, error);
 
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             }
         );
     });

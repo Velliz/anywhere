@@ -21,7 +21,7 @@ To start sending emails, you'll first need to create an email template. Simply c
 *   **SMTP Auth (select):** Choose `true` to enable SMTP authentication, or `false` to disable it.
 *   **SMTP Secure (select):** Select your preferred security protocol: `TLS` or `SSL`.
 *   **API URL (URL):** The API endpoint for making email sending requests.
-*   **.html Designer (file):** Use this to design your email's HTML layout. You don't need to include `<html>`, `<head>`, or `<body>` tags; just focus on the content. The HTML designer utilizes the Puko Template Engine (PTE) rules, which you can explore further [here](link-to-pte-docs).
+*   **.html Designer (file):** Use this to design your email's HTML layout. You don't need to include `<html>`, `<head>`, or `<body>` tags; just focus on the content. The HTML designer utilizes the Puko Template Engine (PTE) rules, which you can explore further [here](https://github.com/Velliz/pte).
 *   **.css Designer (file):** Design your email's CSS styles here. This CSS will automatically be linked to your `.html` designer content.
 *   **.json Data Sample:** Provide a sample JSON data structure that matches the placeholders in your HTML template.
 

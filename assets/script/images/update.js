@@ -20,12 +20,35 @@ $(document).ready(function () {
     let w;
     let h;
 
+    function upload_image(input, type) {
+        let filedata = input.prop("files")[0];
+        if (filedata === undefined) {
+            return;
+        }
+        let formdata = new FormData();
+        formdata.append(`${type}file`, filedata);
+        formdata.append('type', type);
+        formdata.append('id', image_id);
+
+        ajax_upload(
+            'api/placeholder',
+            formdata,
+            'Mengunggah gambar...',
+            function () {
+                location.reload();
+            },
+            function (xhr, error) {
+                ajax_error(`Upload error`, xhr, error);
+                input.val('');
+            }
+        );
+    }
+
+    page_state('loading');
     ajax_get(
         `images/${image_id}`,
         null,
         function (result) {
-            NProgress.done();
-
             let images = result.images;
 
             imagename = $('input[name=imagename]').val(images.image_name);
@@ -41,58 +64,12 @@ $(document).ready(function () {
 
             placeholder_file.change(function (e) {
                 e.preventDefault();
-                waitingDialog.show('Processing Images');
-
-                let filedata = $('input[name=placeholderfile]').prop("files")[0];
-                let formdata = new FormData();
-
-                formdata.append('placeholderfile', filedata);
-                formdata.append('type', 'placeholder');
-                formdata.append('id', image_id);
-
-                $.ajax({
-                    url: 'api/placeholder',
-                    type: 'POST',
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                    dataType: 'json',
-                    data: formdata,
-                    error: function (error) {
-                        location.reload();
-                    },
-                    success: function (data) {
-                        location.reload();
-                    }
-                });
+                upload_image(placeholder_file, 'placeholder');
             });
 
             sample_file.change(function (e) {
                 e.preventDefault();
-                waitingDialog.show('Processing Images');
-
-                let filedata = $('input[name=samplefile]').prop("files")[0];
-                let formdata = new FormData();
-
-                formdata.append('samplefile', filedata);
-                formdata.append('type', 'sample');
-                formdata.append('id', image_id);
-
-                $.ajax({
-                    url: 'api/placeholder',
-                    type: 'POST',
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                    dataType: 'json',
-                    data: formdata,
-                    error: function (error) {
-                        location.reload();
-                    },
-                    success: function (data) {
-                        location.reload();
-                    }
-                });
+                upload_image(sample_file, 'sample');
             });
 
             $('#imagetarget').Jcrop({
@@ -102,17 +79,14 @@ $(document).ready(function () {
                 bgOpacity: 0.3,
             });
 
+            page_state('ready');
         },
         function (xhr, error) {
-            NProgress.done();
-            if (error === 'error') {
-                pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-            }
+            page_state('error', ajax_message(xhr, error));
         });
 
     let btn_submit = $('button[name=submit]').on('click', function () {
-        btn_submit.prop('disabled', true);
-        btn_submit.html('Menyimpan...');
+        button_loading(btn_submit, 'Menyimpan...');
         ajax_post(
             `images/${image_id}/update`,
             {
@@ -128,23 +102,15 @@ $(document).ready(function () {
             },
             null,
             function (result) {
-                NProgress.done();
-
                 let images = result.images;
                 pnotify(`Template updated`, `New template "${images.image_name}" successfully updated!`, 'success');
 
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             },
             function (xhr, error) {
-                NProgress.done();
+                ajax_error(`Template error`, xhr, error);
 
-                if (error === 'error') {
-                    pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                }
-
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             }
         );
     });

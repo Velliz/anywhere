@@ -1,0 +1,335 @@
+/* Landing page. Amber always marks the data that ends up in the document. */
+
+.landing {
+    --lp-navy: #172033;
+    --lp-navy-soft: #222d45;
+    --lp-amber: #fcd34d;
+    --lp-mono: Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+    background: #fff;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.landing h1,
+.landing h2,
+.landing h3 {
+    margin: 0;
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+.landing h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.landing mark {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: rgba(252, 211, 77, 0.5);
+    color: inherit;
+}
+
+/* Hero */
+.lp-hero {
+    padding: 130px 0 88px;
+    background: var(--lp-navy);
+    color: #fff;
+}
+
+.lp-intro {
+    max-width: 760px;
+}
+
+.landing .lp-intro h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.lp-intro p {
+    max-width: 620px;
+    margin: 22px 0 30px;
+    color: #cbd5e1;
+    font-size: 20px;
+}
+
+.lp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.landing .lp-btn-quiet {
+    border: 1px solid #64748b;
+    color: #fff;
+}
+
+.landing .lp-btn-quiet:hover,
+.landing .lp-btn-quiet:focus {
+    background: var(--lp-navy-soft);
+    color: #fff;
+}
+
+.lp-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 56px;
+}
+
+.lp-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.lp-data label {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.landing .lp-data textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 250px;
+    padding: 18px;
+    border: 1px solid #3b4966;
+    border-radius: 8px;
+    background: #0f1626;
+    color: var(--lp-amber);
+    font: 14px/1.65 var(--lp-mono);
+    resize: vertical;
+}
+
+.landing .lp-data textarea:focus {
+    border-color: #93c5fd;
+    outline: 2px solid #93c5fd;
+}
+
+.lp-status {
+    margin: 10px 0 0;
+    color: #a9b6c9;
+    font-size: 15px;
+}
+
+.lp-status.is-error {
+    color: #fca5a5;
+}
+
+.lp-paper {
+    padding: 34px;
+    background: #fff;
+    color: #111827;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.lp-paper-title {
+    margin: 0 0 18px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.lp-paper dl {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 4px 0;
+    margin: 0 0 24px;
+}
+
+.lp-paper dt {
+    color: #5b6474;
+    font-weight: 400;
+}
+
+.lp-paper table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+.lp-paper th {
+    padding: 6px 0;
+    border-bottom: 2px solid #111827;
+}
+
+.lp-paper td {
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lp-paper th + th,
+.lp-paper td + td {
+    padding-left: 12px;
+    text-align: right;
+}
+
+/* Sections */
+.lp-section {
+    padding: 88px 0;
+}
+
+#cara-kerja {
+    scroll-margin-top: 50px;
+}
+
+.lp-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+    margin: 36px 0 44px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.lp-steps li {
+    counter-increment: step;
+}
+
+.landing .lp-steps h3 {
+    font-size: 21px;
+}
+
+.lp-steps h3::before {
+    content: counter(step) ". ";
+}
+
+.lp-steps p {
+    margin: 8px 0 0;
+    color: #4b5563;
+}
+
+.lp-code {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 28px;
+}
+
+.lp-code figure {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.lp-code figcaption {
+    margin-bottom: 8px;
+    color: #4b5563;
+}
+
+.lp-code pre {
+    flex: 1;
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--lp-navy);
+    color: #e5e9f2;
+    font: 14px/1.7 var(--lp-mono);
+    white-space: pre;
+    word-break: normal;
+    overflow-x: auto;
+}
+
+.lp-code mark {
+    background: rgba(252, 211, 77, 0.18);
+    color: var(--lp-amber);
+}
+
+.lp-code b {
+    color: #93c5fd;
+    font-weight: 400;
+}
+
+.lp-more {
+    margin: 28px 0 0;
+}
+
+.lp-services {
+    background: #f5f7fb;
+}
+
+.lp-services dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    margin: 32px 0 0;
+}
+
+.lp-services dl > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid #d5dde8;
+}
+
+.lp-services dt {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.lp-services dd {
+    color: #4b5563;
+}
+
+.lp-start .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.lp-start p {
+    max-width: 560px;
+    margin: 12px 0 0;
+    color: #4b5563;
+}
+
+/* bootstrap clearfix boxes would count as flex and grid items */
+.lp-start .container::before,
+.lp-start .container::after {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .lp-services dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .lp-hero {
+        padding: 96px 0 56px;
+    }
+
+    .lp-section {
+        padding: 56px 0;
+    }
+
+    .landing h2 {
+        font-size: 28px;
+    }
+
+    .lp-demo,
+    .lp-steps,
+    .lp-code {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lp-steps {
+        gap: 24px;
+    }
+
+    .lp-paper {
+        padding: 24px;
+    }
+
+    .lp-services dl > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+}

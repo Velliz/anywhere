@@ -1,128 +1,91 @@
-<!DOCTYPE html>
-<html lang="id">
+{!css(<link href="assets/global/css/pages.css" rel="stylesheet">)}
 
-<head>
-    <base href="{!url()}">
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Output as-a Service (OAAS) Platform">
-    <meta name="author" content="Didit Velliz">
-    <title>{!title}</title>
-    <link href="assets/global/tailwind/tailwind.css" rel="stylesheet" type="text/css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-          rel="stylesheet" type="text/css">
-</head>
-
-<body class="text-gray-800 antialiased">
-<main>
-    <section class="pb-20 bg-gray-300">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-wrap items-center">
-                <div class="w-full md:w-5/12 px-4 mr-auto ml-auto">
-                    <div class="text-white p-3 text-center inline-flex items-center justify-center w-16 h-16 mb-6 mt-6 shadow-lg rounded-full bg-green-600">
-                        <i class="fa fa-check text-xl"></i>
-                    </div>
-                    <h3 class="text-3xl mb-2 font-semibold leading-normal">
-                        Dokumen Terverifikasi!
-                    </h3>
-                    <p class="text-lg font-light leading-relaxed mt-4 mb-4 text-gray-700">
-                        Salinan dokumen <b>{!DocumentName}</b> ditandatangani pada: <b>{!Created}</b> di <i>{!Location}</i>
-                    </p>
-                    <p class="text-lg font-light leading-relaxed mt-0 mb-4 text-gray-700">
-                        Alasan:<br/>{!Reason}
-                    </p>
-                    <p class="text-sm font-light leading-relaxed mt-4 mb-4 text-gray-700">
-                        *Para pihak sepakat bahwa masing-masing pihak dapat menggunakan sistem berbasis komputer
-                        untuk menerbitkan Konfirmasi tertentu, dan setiap Konfirmasi yang ditandatangani secara elektronik
-                        memiliki kekuatan hukum yang sama seperti tanda tangan manual. Konfirmasi tersebut dianggap sah
-                        ditandatangani untuk tujuan peraturan atau ketentuan hukum yang mensyaratkan tanda tangan. Para pihak
-                        juga sepakat untuk melepaskan hak keberatan atau pembelaan atas penggunaan tanda tangan elektronik
-                        dalam setiap proses hukum yang berkaitan dengan perjanjian ini.
-                    </p>
-
-                </div>
-                <div class="w-full md:w-4/12 px-4 mr-auto ml-auto mt-10">
-                    <div class="relative flex flex-col min-w-0 break-words bg-white w-full mb-6 shadow-lg rounded-lg bg-pink-600">
-                        <img alt="..."
-                             src="{!url()}assets/global/img/doc-secure-white-1.png"
-                             class="object-contain h-full w-100">
-                        <blockquote class="relative p-8 mb-4">
-                            <h4 class="text-xl font-bold text-white">
-                                Perlindungan Tanda Tangan Digital
-                            </h4>
-                            <p class="text-md font-light mt-2 text-white">
-                                Dokumen ini sudah <b>Ditandatangani</b> dan <b>Disetujui</b> dengan mekanisme tanda tangan digital mandiri.
-                            </p>
-                        </blockquote>
-                    </div>
-                </div>
+<div class="container doc verify" data-public>
+    <!--{!Valid}-->
+    <article class="verify-card">
+        <header class="verify-status is-valid">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15"/></svg>
+            <div>
+                <h1>Tanda tangan terverifikasi</h1>
+                <p>Dokumen ini ditandatangani dan disetujui dengan mekanisme tanda tangan digital mandiri.</p>
             </div>
-        </div>
-    </section>
+        </header>
+        <div class="verify-body">
+            <p class="verify-check">Pastikan data di bawah sama dengan dokumen yang Anda pegang.</p>
 
-
-    <section class="relative py-20">
-        <div class="bottom-auto top-0 left-0 right-0 w-full absolute pointer-events-none overflow-hidden -mt-20"
-             style="height: 80px; transform: translateZ(0px);">
-            <svg class="absolute bottom-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
-                 version="1.1" viewBox="0 0 2560 100" x="0" y="0">
-                <polygon class="text-white fill-current" points="2560 0 2560 100 0 100"></polygon>
-            </svg>
-        </div>
-        <div class="container mx-auto px-4">
-            <div class="items-center flex flex-wrap">
-                <div class="w-full md:w-5/12 ml-auto mr-auto px-4">
-                    <div class="md:pr-12">
-                        <h3 class="text-3xl font-semibold">Informasi Penandatangan</h3>
-                        <p class="mt-2 text-lg leading-relaxed text-gray-600">
-                            Dokumen ditandatangani oleh <b>{!Name}</b>.
-                        </p>
-                        <p class="mt-2 text-lg leading-relaxed text-gray-600">
-                            Info kontak:
-                        </p>
-                        <ul class="list-none mt-2">
-                            <li class="py-2">
-                                <div class="flex items-center">
-                                    <div><span
-                                            class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-pink-600 bg-pink-200 mr-3"><i
-                                            class="fas fa-fingerprint"></i></span></div>
-                                    <div><h4 class="text-gray-600">Alamat: {!Address}</h4></div>
-                                </div>
-                            </li>
-                            <li class="py-2">
-                                <div class="flex items-center">
-                                    <div><span
-                                            class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-pink-600 bg-pink-200 mr-3"><i
-                                            class="fas fa-fingerprint"></i></span></div>
-                                    <div><h4 class="text-gray-600">Email: {!Email}</h4></div>
-                                </div>
-                            </li>
-                            <li class="py-2">
-                                <div class="flex items-center">
-                                    <div><span
-                                            class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-pink-600 bg-pink-200 mr-3"><i
-                                            class="fab fa-fingerprint"></i></span></div>
-                                    <div><h4 class="text-gray-600">Telepon: {!Phone}</h4></div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+            <h2>Dokumen</h2>
+            <dl class="doc-rows">
+                <div>
+                    <dt>Nama dokumen</dt>
+                    <dd class="verify-document">{!DocumentName}</dd>
                 </div>
-            </div>
-        </div>
-
-
-        <div class="container mx-auto px-4">
-            <hr class="my-6 border-gray-400">
-            <div class="flex flex-wrap items-center md:justify-between justify-center">
-                <div class="w-full md:w-4/12 px-4 mx-auto text-center">
-                    <div class="text-sm text-gray-600 font-semibold py-1">
-                        Hak Cipta © 2021 - Anywhere Output-as-a-Service Platform.
-                    </div>
+                <div>
+                    <dt>Ditandatangani pada</dt>
+                    <dd>{!Created}</dd>
                 </div>
-            </div>
+                <div>
+                    <dt>Lokasi</dt>
+                    <dd>{!Location}</dd>
+                </div>
+                <div>
+                    <dt>Alasan</dt>
+                    <dd>{!Reason}</dd>
+                </div>
+                <div>
+                    <dt>Kode verifikasi</dt>
+                    <dd><code>{!Hash}</code></dd>
+                </div>
+            </dl>
+
+            <h2>Penandatangan</h2>
+            <dl class="doc-rows">
+                <div>
+                    <dt>Nama</dt>
+                    <dd>{!Name}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{!Email}</dd>
+                </div>
+                <div>
+                    <dt>Telepon</dt>
+                    <dd>{!Phone}</dd>
+                </div>
+                <div>
+                    <dt>Alamat</dt>
+                    <dd>{!Address}</dd>
+                </div>
+            </dl>
+
+            <h2>Kekuatan hukum</h2>
+            <p class="verify-legal">Para pihak sepakat bahwa masing-masing pihak dapat menggunakan sistem berbasis komputer untuk menerbitkan Konfirmasi tertentu, dan setiap Konfirmasi yang ditandatangani secara elektronik memiliki kekuatan hukum yang sama seperti tanda tangan manual. Konfirmasi tersebut dianggap sah ditandatangani untuk tujuan peraturan atau ketentuan hukum yang mensyaratkan tanda tangan. Para pihak juga sepakat untuk melepaskan hak keberatan atau pembelaan atas penggunaan tanda tangan elektronik dalam setiap proses hukum yang berkaitan dengan perjanjian ini.</p>
         </div>
-    </section>
-</main>
-</body>
+    </article>
+    <!--{/Valid}-->
+    <!--{!Invalid}-->
+    <article class="verify-card">
+        <header class="verify-status is-invalid">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M16 16l16 16M32 16L16 32"/></svg>
+            <div>
+                <h1>Tanda tangan tidak dikenali</h1>
+                <p>{!Message}</p>
+            </div>
+        </header>
+        <div class="verify-body">
+            <h2>Yang bisa Anda periksa</h2>
+            <ul>
+                <li>Pindai ulang QR code pada dokumen, atau buka lagi tautan aslinya.</li>
+                <li>Jika tautan disalin manual, pastikan kode di bawah lengkap dan sama persis.</li>
+            </ul>
+            <dl class="doc-rows">
+                <div>
+                    <dt>Kode yang diperiksa</dt>
+                    <dd><code>{!Hash}</code></dd>
+                </div>
+            </dl>
+        </div>
+    </article>
+    <!--{/Invalid}-->
+</div>
+
+{!js(<script src="assets/script/auth.js?v=2"></script>)}

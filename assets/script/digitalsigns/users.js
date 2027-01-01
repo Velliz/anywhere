@@ -19,6 +19,7 @@ $(function () {
     let work_unit = $('input[name=dsu-work_unit]');
     let position = $('input[name=dsu-position]');
 
+    page_state('loading');
     ajax_get(
         `digital_sign_users/${id_digitalsign_users}`,
         null,
@@ -49,8 +50,7 @@ $(function () {
             position.val(digital_sign_users.position);
 
             let btn_submit = $('button[name=submit]').on('click', function () {
-                btn_submit.prop('disabled', true);
-                btn_submit.html('Menyimpan...');
+                button_loading(btn_submit, 'Menyimpan...');
                 ajax_post(
                     `digital_sign_users/${id_digitalsign_users}/update`,
                     {
@@ -74,29 +74,20 @@ $(function () {
                     function (result) {
                         let digital_sign_users = result.digital_sign_users;
                         pnotify(`Sign updated`, `User sign "${digital_sign_users.name}" successfully updated!`, 'success');
-                        NProgress.done();
-
-                        btn_submit.prop('disabled', false);
-                        btn_submit.html('Update Data');
+                        button_reset(btn_submit);
                     },
                     function (xhr, error) {
-                        if (error === 'error') {
-                            pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                            NProgress.done();
-                        }
+                        ajax_error(`Template error`, xhr, error);
 
-                        btn_submit.prop('disabled', false);
-                        btn_submit.html('Update Data');
+                        button_reset(btn_submit);
                     }
                 );
             });
 
+            page_state('ready');
         },
         function (xhr, error) {
-            if (error === 'error') {
-                pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                NProgress.done();
-            }
+            page_state('error', ajax_message(xhr, error));
         }
     );
 

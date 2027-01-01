@@ -8,11 +8,10 @@ $(function () {
             url: "pdf/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#pdf-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -38,7 +37,7 @@ $(function () {
                         `<input class="form-control" name="report_name" placeholder="pdf template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `pdf/create`,
@@ -54,10 +53,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -97,11 +94,10 @@ $(function () {
             url: "word/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#word-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -127,7 +123,7 @@ $(function () {
                         `<input class="form-control" name="word_name" placeholder="word template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let word_name = $('.bootbox-body input[name=word_name]').val();
                             ajax_post(
                                 `word/create`,
@@ -143,10 +139,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -181,11 +175,10 @@ $(function () {
             url: "excel/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#excel-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -211,7 +204,7 @@ $(function () {
                         `<input class="form-control" name="report_name" placeholder="excel template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `excel/create`,
@@ -227,10 +220,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -266,11 +257,10 @@ $(function () {
             url: "images/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#image-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -296,7 +286,7 @@ $(function () {
                         `<input class="form-control" name="report_name" placeholder="image template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `images/create`,
@@ -314,10 +304,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -355,11 +343,10 @@ $(function () {
             url: "constanta/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#var-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -392,7 +379,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let variable_key = $('.bootbox-body input[name=variable_key]').val();
                             let variable_name = $('.bootbox-body input[name=variable_name]').val();
                             ajax_post(
@@ -410,10 +397,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -435,9 +420,11 @@ $(function () {
         },
         fnDrawCallback: function () {
             $('.btn-update-variable').on('click', function () {
-                let id = $(this).attr('data-id');
+                let btn = $(this);
+                let id = btn.attr('data-id');
                 let variable_key = $(this).parent().find('input').val();
                 let variable_name = $(this).parent().find('textarea').val();
+                button_loading(btn);
                 ajax_post(
                     `constanta/${id}/update`,
                     {
@@ -446,13 +433,12 @@ $(function () {
                     },
                     var_table,
                     function (result) {
-                        let constanta = result.constanta;
-                        pnotify(`Template created`, `New variable ${variable_key} successfully created!`, 'success');
+                        button_reset(btn);
+                        pnotify(`Variable updated`, `Variable ${variable_key} successfully updated!`, 'success');
                     },
                     function (xhr, error) {
-                        if (error === 'error') {
-                            pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                        }
+                        button_reset(btn);
+                        ajax_error(`Template error`, xhr, error);
                     }
                 );
             });
@@ -469,11 +455,10 @@ $(function () {
             url: "digital_sign_users/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#digitalsign-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -507,7 +492,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let name = $('.bootbox-body input[name=name]').val();
                             let email = $('.bootbox-body input[name=email]').val();
                             ajax_post(
@@ -525,10 +510,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -568,11 +551,10 @@ $(function () {
             url: "mail/table",
             data: function (data) {
             },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            error: datatables_error('#mail-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -605,7 +587,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let mail_name = $('.bootbox-body input[name=mail_name]').val();
                             let mail_address = $('.bootbox-body input[name=mail_address]').val();
                             ajax_post(
@@ -623,10 +605,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -663,9 +643,26 @@ $(function () {
                     let payload = {
                         mail: mail
                     };
-                    ajax_post(`mail/sendtest/${id}`, payload, null, function (data) {
-                        pnotify("Test Send Mail", data.Message, 'error');
-                    });
+                    button_loading($('.bootbox-accept'), 'Mengirim...');
+                    ajax_post(
+                        `mail/sendtest/${id}`,
+                        payload,
+                        null,
+                        function (data) {
+                            button_reset($('.bootbox-accept'));
+                            if (data.IsSuccess) {
+                                pnotify("Test Send Mail", data.Message, 'success');
+                                bootbox.hideAll();
+                            } else {
+                                pnotify("Test Send Mail", data.ErrorMessage || data.Message, 'error');
+                            }
+                        },
+                        function (xhr, error) {
+                            button_reset($('.bootbox-accept'));
+                            ajax_error("Test Send Mail", xhr, error);
+                        }
+                    );
+                    return false;
                 }
                 bootbox_dialog(`Testing Kirim Email`, test_form, `medium`, send_action);
 

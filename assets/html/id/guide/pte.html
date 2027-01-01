@@ -1,6 +1,19 @@
-<div class="container content-main">
-    <h1>Panduan PTE</h1>
-    <p class="text-muted">Dokumentasi PTE akan tampil di sini.</p>
+{!css(<link href="assets/global/css/pages.css" rel="stylesheet">)}
+
+<div class="container doc" data-public>
+    <header class="doc-head">
+        <h1>Panduan PTE</h1>
+        <p>Puko Template Engine (PTE) mengisi template HTML Anda dengan data JSON.</p>
+    </header>
+    <article class="prose">
+        <p>Satu nilai ditulis sebagai tag, dan daftar ditulis di antara tag pembuka dan penutup:</p>
+        <pre><code>&lt;h1&gt;&#123;!title&#125;&lt;/h1&gt;
+
+&lt;!--&#123;!users&#125;--&gt;
+    &lt;p&gt;&#123;!name&#125; - &#123;!email&#125;&lt;/p&gt;
+&lt;!--&#123;/users&#125;--&gt;</code></pre>
+        <p>Dokumentasi lengkap tersedia di <a href="https://github.com/Velliz/pte">github.com/Velliz/pte</a>. Kembali ke <a href="{!url()}guide">panduan penggunaan</a>.</p>
+    </article>
 </div>
 
-{!js(<script src="assets/script/auth.js"></script>)}
+{!js(<script src="assets/script/auth.js?v=2"></script>)}
