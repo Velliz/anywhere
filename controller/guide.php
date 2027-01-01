@@ -33,51 +33,30 @@ class guide extends View
 {
 
     /**
-     * #Value PageTitle Manual
+     * #Value PageTitle Panduan Penggunaan
      * @throws Exception
      */
     public function main()
     {
-        $pdf = sprintf("%s/assets/tutorial/pdf.md", Framework::$factory->getRoot());
-        if (!file_exists($pdf)) {
-            die("pdf.md file not found!");
-        }
-        $file_pdf = file_get_contents($pdf);
-        $data['pdf'] = Parsedown::instance()->text($file_pdf);
+        $root = Framework::$factory->getRoot();
+        $base = rtrim(Framework::$factory->getBase(), '/');
 
-        $image = sprintf("%s/assets/tutorial/image.md", Framework::$factory->getRoot());
-        if (!file_exists($image)) {
-            die("image.md file not found!");
+        $data = [];
+        foreach (['mulai', 'pdf', 'mail', 'excel', 'word', 'image', 'qr', 'self-sign', 'convert'] as $topic) {
+            $file = sprintf("%s/assets/tutorial/%s.md", $root, $topic);
+            if (!file_exists($file)) {
+                die("{$topic}.md file not found!");
+            }
+            //examples show the address of this installation
+            $text = str_replace('BASE_URL', $base, file_get_contents($file));
+            $data[$topic] = Parsedown::instance()->text($text);
         }
-        $file_image = file_get_contents($image);
-        $data['image'] = Parsedown::instance()->text($file_image);
-
-        $mail = sprintf("%s/assets/tutorial/mail.md", Framework::$factory->getRoot());
-        if (!file_exists($mail)) {
-            die("mail.md file not found!");
-        }
-        $file_mail = file_get_contents($mail);
-        $data['mail'] = Parsedown::instance()->text($file_mail);
-
-        $excel = sprintf("%s/assets/tutorial/excel.md", Framework::$factory->getRoot());
-        if (!file_exists($excel)) {
-            die("excel.md file not found!");
-        }
-        $file_excel = file_get_contents($excel);
-        $data['excel'] = Parsedown::instance()->text($file_excel);
-
-        $self_sign = sprintf("%s/assets/tutorial/self-sign.md", Framework::$factory->getRoot());
-        if (!file_exists($self_sign)) {
-            die("self-sign.md file not found!");
-        }
-        $file_self_sign = file_get_contents($self_sign);
-        $data['self-sign'] = Parsedown::instance()->text($file_self_sign);
 
         return $data;
     }
 
     /**
-     * #Value PageTitle Puko Template Engine
+     * #Value PageTitle Panduan PTE
      */
     public function pte()
     {

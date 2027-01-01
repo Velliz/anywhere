@@ -1,17 +1,54 @@
-<div class="container content-main">
-    <div class="page-hero page-hero-sm">
-        <h1 class="page-title">Panduan Penggunaan</h1>
-        <p class="page-subtitle">Ikuti langkah singkat berikut untuk mulai membuat template.</p>
+{!css(<link href="assets/global/css/pages.css" rel="stylesheet">)}
+
+<div class="container doc" data-public>
+    <header class="doc-head">
+        <h1>Panduan penggunaan</h1>
+        <p>Cara menyiapkan template dan memanggilnya dari aplikasi Anda, untuk setiap jenis dokumen.</p>
+    </header>
+    <div class="doc-layout">
+        <nav class="doc-toc" aria-label="Daftar isi">
+            <a href="{!url()}guide#mulai">Dasar API</a>
+            <a href="{!url()}guide#pdf">PDF</a>
+            <a href="{!url()}guide#mail">Email</a>
+            <a href="{!url()}guide#excel">Spreadsheet</a>
+            <a href="{!url()}guide#word">Word</a>
+            <a href="{!url()}guide#image">Gambar</a>
+            <a href="{!url()}guide#qr">QR code</a>
+            <a href="{!url()}guide#self-sign">Tanda tangan digital</a>
+            <a href="{!url()}guide#convert">Ubah berkas ke PDF</a>
+            <a href="{!url()}guide/pte">Menulis template (PTE)</a>
+        </nav>
+        <article class="prose">
+            <section id="mulai">
+                {!mulai}
+            </section>
+            <section id="pdf">
+                {!pdf}
+            </section>
+            <section id="mail">
+                {!mail}
+            </section>
+            <section id="excel">
+                {!excel}
+            </section>
+            <section id="word">
+                {!word}
+            </section>
+            <section id="image">
+                {!image}
+            </section>
+            <section id="qr">
+                {!qr}
+            </section>
+            <section id="self-sign">
+                {!self-sign}
+            </section>
+            <section id="convert">
+                {!convert}
+            </section>
+        </article>
     </div>
-    {!pdf}
-    <hr/>
-    {!mail}
-    <hr/>
-    {!excel}
-    <hr/>
-    {!image}
-    <hr/>
-    {!self-sign}
 </div>
 
-{!js(<script src="assets/script/auth.js"></script>)}
+{!js(<script src="assets/script/auth.js?v=2"></script>)}
+{!js(<script src="assets/script/toc.js"></script>)}

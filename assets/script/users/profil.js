@@ -1,11 +1,10 @@
 $(function () {
 
+    page_state('loading');
     ajax_get(
         `users/data`,
         null,
         function (result) {
-            NProgress.done();
-
             let status = result.status;
             let message = result.message;
             let data = result.data;
@@ -17,14 +16,12 @@ $(function () {
             $('.profile-status').html(data.user.status.status);
             $('.profile-limitations').html(data.user.status.limitations);
             $('.profile-api_key').html(data.user.api_key);
+
+            page_state('ready');
         },
         function (xhr, result) {
-            NProgress.done();
-
-            if (result === 'error') {
-                localStorage.clear();
-                location.replace('/');
-            }
+            //auth.js handles an expired session
+            page_state('error', ajax_message(xhr, result));
         },
     );
 

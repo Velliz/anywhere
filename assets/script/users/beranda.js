@@ -1,18 +1,57 @@
 $(function () {
 
+    //values come from users: always escape them before they become html
+    function row_text(value) {
+        return $('<i>').text(value === null || value === undefined ? '' : value).html().replace(/"/g, '&quot;');
+    }
+
+    function row_empty(text) {
+        return `<span class="row-empty">${text}</span>`;
+    }
+
+    //the id below the name is the one used in the API url
+    function row_name(index) {
+        return {
+            data: index,
+            render: (value, type, data) => `<b>${row_text(value)}</b><small>ID ${row_text(data[0])}</small>`
+        };
+    }
+
+    function row_method(index) {
+        return {data: index, render: (value) => `<span class="row-tag">${row_text(value)}</span>`};
+    }
+
+    function row_link(url, icon, label) {
+        return `<a href="${url}" target="_blank" class="btn btn-default btn-xs"><i class="fa ${icon}" aria-hidden="true"></i> ${label}</a>`;
+    }
+
+    function row_actions(buttons) {
+        return {
+            data: 0,
+            orderable: false,
+            className: 'row-actions',
+            render: (id, type, data) => `<div>${buttons(row_text(id), data).join('')}</div>`
+        };
+    }
+
+    //the server sorts by its own column list, not by the position on screen
+    function table_order(data) {
+        data.order.forEach(function (order) {
+            order.column = data.columns[order.column].data;
+        });
+    }
+
     let pdf_table = $('#pdf-table').DataTable({
         ajax: {
             type: "POST",
             dataType: "json",
             responsive: true,
             url: "pdf/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#pdf-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -31,14 +70,14 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new template`,
+                text: `Buat template`,
                 action: function () {
                     bootbox_dialog(
                         `Template name`,
                         `<input class="form-control" name="report_name" placeholder="pdf template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `pdf/create`,
@@ -54,10 +93,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -67,26 +104,20 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="pdf/update/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let designer = `<a title="Designer" href="pdf/html/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-pencil"></i> Designer
-            </a>`;
-            let usages = `<a title="Usage History" href="pdf/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-
-            $('td:eq(0)', row).html(`<b>${data[2]}</b>`);
-            $('td:eq(1)', row).html(`<span class="label label-danger">${data[7]}</span>`);
-            $('td:eq(2)', row).html(data[8]);
-            $('td:eq(3)', row).html(details + designer + usages);
-        },
-        fnDrawCallback: function () {
-        },
-        preDrawCallback: function (settings) {
-        }
+        columns: [
+            row_name(2),
+            {data: 7, render: (value) => value
+                ? `<span class="row-tag">${row_text(value.indexOf('[') === -1 ? value : 'Ukuran khusus')}</span>`
+                : row_empty('Belum diisi')},
+            {data: 8, className: 'row-nowrap', render: (value) => value === 'landscape'
+                ? '<i class="row-page is-landscape" aria-hidden="true"></i> Mendatar'
+                : '<i class="row-page" aria-hidden="true"></i> Tegak'},
+            row_actions((id) => [
+                row_link(`pdf/html/${id}`, 'fa-pencil', 'Desainer'),
+                row_link(`pdf/update/${id}`, 'fa-cog', 'Pengaturan'),
+                row_link(`pdf/timeline/${id}`, 'fa-history', 'Riwayat')
+            ])
+        ]
     });
 
     let word_table = $('#word-table').DataTable({
@@ -95,13 +126,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "word/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#word-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -120,14 +149,14 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new template`,
+                text: `Buat template`,
                 action: function () {
                     bootbox_dialog(
                         `Template name`,
                         `<input class="form-control" name="word_name" placeholder="word template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let word_name = $('.bootbox-body input[name=word_name]').val();
                             ajax_post(
                                 `word/create`,
@@ -143,10 +172,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -156,21 +183,13 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="word/update/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let usages = `<a title="Usage History" href="word/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-
-            $('td:eq(0)', row).html(`<b>${data[2]}</b>`);
-            $('td:eq(1)', row).html(details + usages);
-        },
-        fnDrawCallback: function () {
-        },
-        preDrawCallback: function (settings) {
-        }
+        columns: [
+            row_name(2),
+            row_actions((id) => [
+                row_link(`word/update/${id}`, 'fa-cog', 'Pengaturan'),
+                row_link(`word/timeline/${id}`, 'fa-history', 'Riwayat')
+            ])
+        ]
     });
 
     let excel_table = $('#excel-table').DataTable({
@@ -179,13 +198,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "excel/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#excel-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -204,14 +221,14 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new template`,
+                text: `Buat template`,
                 action: function () {
                     bootbox_dialog(
                         `Template name`,
                         `<input class="form-control" name="report_name" placeholder="excel template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `excel/create`,
@@ -227,10 +244,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -240,22 +255,14 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="excel/update/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let usages = `<a title="Usage History" href="excel/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-
-            $('td:eq(0)', row).html(`<b>${data[2]}</b>`);
-            $('td:eq(1)', row).html(`<span class="label label-danger">${data[5]}</span>`);
-            $('td:eq(2)', row).html(details + usages);
-        },
-        fnDrawCallback: function () {
-        },
-        preDrawCallback: function (settings) {
-        }
+        columns: [
+            row_name(2),
+            row_method(5),
+            row_actions((id) => [
+                row_link(`excel/update/${id}`, 'fa-cog', 'Pengaturan'),
+                row_link(`excel/timeline/${id}`, 'fa-history', 'Riwayat')
+            ])
+        ]
     });
 
     let image_table = $('#image-table').DataTable({
@@ -264,13 +271,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "images/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#image-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -289,14 +294,14 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new template`,
+                text: `Buat template`,
                 action: function () {
                     bootbox_dialog(
                         `Template name`,
                         `<input class="form-control" name="report_name" placeholder="image template name"/>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let report_name = $('.bootbox-body input[name=report_name]').val();
                             ajax_post(
                                 `images/create`,
@@ -314,10 +319,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -327,24 +330,23 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="images/update/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let usages = `<a title="Usage History" href="images/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-
-            $('td:eq(0)', row).html(`<b>${data[2]}</b>`);
-            $('td:eq(1)', row).html(data[3]);
-            $('td:eq(2)', row).html(data[10]);
-            $('td:eq(3)', row).html(`${parseInt(data[4])}, ${parseInt(data[5])}, ${parseInt(data[6])}, ${parseInt(data[7])}, ${parseInt(data[8])}, ${parseInt(data[9])}`);
-            $('td:eq(4)', row).html(details + usages);
-        },
-        fnDrawCallback: function () {
-        },
-        preDrawCallback: function (settings) {
-        }
+        columns: [
+            row_name(2),
+            {data: 3, render: (value) => row_text(value) || row_empty('Belum diunggah')},
+            row_method(10),
+            //data: x, y, x2, y2, width, height
+            {data: 8, render: function (value, type, data) {
+                let size = [parseInt(data[8]), parseInt(data[9])];
+                if (!(size[0] > 0 && size[1] > 0)) {
+                    return row_empty('Belum ditandai');
+                }
+                return `${size[0]} × ${size[1]} px<small>dari kiri ${parseInt(data[4])}, atas ${parseInt(data[5])}</small>`;
+            }},
+            row_actions((id) => [
+                row_link(`images/update/${id}`, 'fa-cog', 'Pengaturan'),
+                row_link(`images/timeline/${id}`, 'fa-history', 'Riwayat')
+            ])
+        ]
     });
 
     let var_table = $('#var-table').DataTable({
@@ -353,13 +355,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "constanta/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#var-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -378,7 +378,7 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new variable`,
+                text: `Buat variabel`,
                 action: function () {
                     bootbox_dialog(
                         `Create new variable`,
@@ -392,7 +392,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let variable_key = $('.bootbox-body input[name=variable_key]').val();
                             let variable_name = $('.bootbox-body input[name=variable_name]').val();
                             ajax_post(
@@ -410,10 +410,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -423,21 +421,20 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<div class="form-group">
-                <input readonly="readonly" type="text" class="form-control" name="key" placeholder="key" value="${data[2]}"/>
-                <textarea name="val" class="form-control" placeholder="values" cols="70" rows="1">${data[3]}</textarea>
-                <button type="submit" class="btn btn-primary btn-sm btn-update-variable" data-id="${data[0]}">
-                    <i class="fa fa-refresh"></i>
-                </button>
-            </div>`;
-            $('td:eq(0)', row).html(details);
-        },
+        columns: [
+            {data: 2, render: (value) => `<code>${row_text(value)}</code>`},
+            {data: 3, render: (value, type, data) => `<textarea name="val" class="form-control" rows="1" aria-label="Nilai ${row_text(data[2])}">${row_text(value)}</textarea>`},
+            row_actions((id, data) => [
+                `<button type="button" class="btn btn-primary btn-xs btn-update-variable" data-id="${id}" data-key="${row_text(data[2])}"><i class="fa fa-check" aria-hidden="true"></i> Simpan</button>`
+            ])
+        ],
         fnDrawCallback: function () {
             $('.btn-update-variable').on('click', function () {
-                let id = $(this).attr('data-id');
-                let variable_key = $(this).parent().find('input').val();
-                let variable_name = $(this).parent().find('textarea').val();
+                let btn = $(this);
+                let id = btn.attr('data-id');
+                let variable_key = btn.attr('data-key');
+                let variable_name = btn.closest('tr').find('textarea').val();
+                button_loading(btn, 'Menyimpan...');
                 ajax_post(
                     `constanta/${id}/update`,
                     {
@@ -446,18 +443,15 @@ $(function () {
                     },
                     var_table,
                     function (result) {
-                        let constanta = result.constanta;
-                        pnotify(`Template created`, `New variable ${variable_key} successfully created!`, 'success');
+                        button_reset(btn);
+                        pnotify(`Variable updated`, `Variable ${variable_key} successfully updated!`, 'success');
                     },
                     function (xhr, error) {
-                        if (error === 'error') {
-                            pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                        }
+                        button_reset(btn);
+                        ajax_error(`Template error`, xhr, error);
                     }
                 );
             });
-        },
-        preDrawCallback: function (settings) {
         }
     });
 
@@ -467,13 +461,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "digital_sign_users/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#digitalsign-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -492,7 +484,7 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new`,
+                text: `Tambah penandatangan`,
                 action: function () {
                     bootbox_dialog(
                         `Create new digital sign user`,
@@ -507,7 +499,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let name = $('.bootbox-body input[name=name]').val();
                             let email = $('.bootbox-body input[name=email]').val();
                             ajax_post(
@@ -525,10 +517,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -538,26 +528,21 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="digitalsigns/users/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let history = `<a title="Sign History" href="digitalsigns/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-            $('td:eq(0)', row).html(`<b>${data[2]}</b>`);
-            $('td:eq(1)', row).html(data[4]);
-            $('td:eq(2)', row).html(data[5]);
-            $('td:eq(3)', row).html(data[11]);
-            $('td:eq(4)', row).html(data[14]);
-            $('td:eq(5)', row).html(data[15]);
-            $('td:eq(6)', row).html(data[16]);
-            $('td:eq(7)', row).html(details + history);
-        },
-        fnDrawCallback: function () {
-        },
-        preDrawCallback: function (settings) {
-        }
+        columns: [
+            {data: 2, render: (value, type, data) => `<b>${row_text(value)}</b><small>${row_text(data[4])}</small>`},
+            {data: 5, render: (value) => `<span class="row-tag">${value === 'ORGANIZATION' ? 'Organisasi' : 'Individu'}</span>`},
+            {data: 14, render: function (value, type, data) {
+                let filled = [data[14], data[16], data[15]].filter((item) => item && item !== '-').map(row_text);
+                if (filled.length === 0) {
+                    return row_empty('Belum diisi');
+                }
+                return filled[0] + (filled.length > 1 ? `<small>${filled.slice(1).join(', ')}</small>` : '');
+            }},
+            row_actions((id) => [
+                row_link(`digitalsigns/users/${id}`, 'fa-user', 'Data diri'),
+                row_link(`digitalsigns/timeline/${id}`, 'fa-history', 'Riwayat')
+            ])
+        ]
     });
 
     let mail_table = $('#mail-table').DataTable({
@@ -566,13 +551,11 @@ $(function () {
             dataType: "json",
             responsive: true,
             url: "mail/table",
-            data: function (data) {
-            },
-            error: function (xhr, status, error) {
-                console.log(error);
-            },
+            data: table_order,
+            error: datatables_error('#mail-table'),
             dataSrc: function (json) {
                 if (json.exception !== undefined) {
+                    pnotify('Gagal memuat data', json.exception.message || json.exception.Message, 'error');
                     return [];
                 }
                 return json.data;
@@ -591,7 +574,7 @@ $(function () {
             },
             {
                 className: "btn-sm btn-primary",
-                text: `Create new`,
+                text: `Buat template`,
                 action: function () {
                     bootbox_dialog(
                         `Create new email`,
@@ -605,7 +588,7 @@ $(function () {
                         </div>`,
                         `small`,
                         function () {
-                            $('.bootbox-accept').prop('disabled', true);
+                            button_loading($('.bootbox-accept'), 'Menyimpan...');
                             let mail_name = $('.bootbox-body input[name=mail_name]').val();
                             let mail_address = $('.bootbox-body input[name=mail_address]').val();
                             ajax_post(
@@ -623,10 +606,8 @@ $(function () {
                                     bootbox.hideAll();
                                 },
                                 function (xhr, error) {
-                                    $('.bootbox-accept').prop('disabled', false);
-                                    if (error === 'error') {
-                                        pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                                    }
+                                    button_reset($('.bootbox-accept'));
+                                    ajax_error(`Template error`, xhr, error);
                                 }
                             );
                             return false;
@@ -636,21 +617,18 @@ $(function () {
             },
         ],
         language: datatables_config,
-        rowCallback: function (row, data) {
-            let details = `<a title="Details" href="mail/update/${data[0]}" target="_blank" class="btn btn-xs btn-primary">
-                <i class="fa fa-eye"></i> Details
-            </a>`;
-            let history = `<a title="Mail History" href="mail/timeline/${data[0]}" target="_blank" class="btn btn-xs btn-primary" style="margin-left: 10px">
-                <i class="fa fa-external-link"></i> Usage History
-            </a>`;
-            let send_mail_test = `<a title="Test Kirim Email" class="btn btn-xs btn-danger send_mail_test" style="margin-left: 10px" data-id="${data[0]}">
-                <i class="fa fa-reply"></i> Test Kirim Email
-            </a>`;
-            $('td:eq(0)', row).html(`<b>${data[4]}</b>`);
-            $('td:eq(1)', row).html(data[5]);
-            $('td:eq(2)', row).html(data[10]);
-            $('td:eq(3)', row).html(details + history + send_mail_test);
-        },
+        columns: [
+            row_name(4),
+            {data: 5, render: (value) => row_text(value) || row_empty('Belum diisi')},
+            {data: 10, render: (value, type, data) => value
+                ? `${row_text(value)}<small>port ${row_text(data[11])}</small>`
+                : row_empty('Belum diisi')},
+            row_actions((id) => [
+                row_link(`mail/update/${id}`, 'fa-cog', 'Pengaturan'),
+                row_link(`mail/timeline/${id}`, 'fa-history', 'Riwayat'),
+                `<button type="button" class="btn btn-default btn-xs send_mail_test" data-id="${id}"><i class="fa fa-paper-plane" aria-hidden="true"></i> Kirim tes</button>`
+            ])
+        ],
         fnDrawCallback: function () {
             $('.send_mail_test').on('click', function () {
                 let id = $(this).attr('data-id');
@@ -663,15 +641,30 @@ $(function () {
                     let payload = {
                         mail: mail
                     };
-                    ajax_post(`mail/sendtest/${id}`, payload, null, function (data) {
-                        pnotify("Test Send Mail", data.Message, 'error');
-                    });
+                    button_loading($('.bootbox-accept'), 'Mengirim...');
+                    ajax_post(
+                        `mail/sendtest/${id}`,
+                        payload,
+                        null,
+                        function (data) {
+                            button_reset($('.bootbox-accept'));
+                            if (data.IsSuccess) {
+                                pnotify("Test Send Mail", data.Message, 'success');
+                                bootbox.hideAll();
+                            } else {
+                                pnotify("Test Send Mail", data.ErrorMessage || data.Message, 'error');
+                            }
+                        },
+                        function (xhr, error) {
+                            button_reset($('.bootbox-accept'));
+                            ajax_error("Test Send Mail", xhr, error);
+                        }
+                    );
+                    return false;
                 }
                 bootbox_dialog(`Testing Kirim Email`, test_form, `medium`, send_action);
 
             });
-        },
-        preDrawCallback: function (settings) {
         }
     });
 

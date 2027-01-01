@@ -10,6 +10,8 @@
     <meta name="author" content="Didit Velliz">
 
     <title>{!PageTitle} | Anywhere</title>
+    <link href="{!url()}logo100.png" rel="icon" type="image/png">
+    <link href="{!url()}logo100.png" rel="apple-touch-icon">
 
     <link href="assets/global/css/bootstrap.css" rel="stylesheet" type="text/css">
     <link href="assets/global/css/stylish-portfolio.css" rel="stylesheet" type="text/css">
@@ -50,16 +52,15 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <a class="navbar-brand" href="{!url()}"><img src="{!url()}logo100.png" alt="" width="28" height="28"> Anywhere</a>
         </div>
 
         <div class="navbar-collapse collapse" id="navbar">
             <div class="guest-menu" style="display: none;">
-                <ul class="nav navbar-nav">
-                    <li><a href="{!url()}">Anywhere</a></li>
-                </ul>
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="{!url()}login">Login</a></li>
-                    <li><a href="{!url()}register">Register</a></li>
+                    <li><a href="{!url()}guide">Panduan</a></li>
+                    <li><a href="{!url()}login">Masuk</a></li>
+                    <li><a href="{!url()}register">Buat akun</a></li>
                 </ul>
             </div>
 
@@ -98,13 +99,37 @@
 {CONTENT}
 </main>
 
-<footer></footer>
+<!-- shown by modern.css on pages marked data-public -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer-brand">
+            <strong><img src="{!url()}logo100.png" alt="" width="32" height="32"> Anywhere</strong>
+            <p>Output-as-a-Service untuk aplikasi yang perlu menghasilkan dokumen.</p>
+        </div>
+        <nav aria-label="Tentang Anywhere">
+            <a href="{!url()}guide">Panduan</a>
+            <a href="{!url()}about">Tentang kami</a>
+            <a href="{!url()}contacts">Kontak</a>
+            <a href="https://github.com/Velliz/anywhere">GitHub</a>
+        </nav>
+        <nav aria-label="Ketentuan">
+            <a href="{!url()}terms">Syarat dan ketentuan</a>
+            <a href="{!url()}privacy">Kebijakan privasi</a>
+        </nav>
+        <nav aria-label="Akun">
+            <a href="{!url()}login">Masuk</a>
+            <a href="{!url()}register">Buat akun</a>
+        </nav>
+        <p class="site-copyright">&copy; 2024 Anywhere</p>
+    </div>
+</footer>
 
 {!part(css)}
+<link href="assets/global/css/modern.css?v=2" rel="stylesheet" type="text/css">
 
 <script src="assets/global/js/jquery.js"></script>
 <script src="assets/global/js/bootstrap.min.js"></script>
-<script src="assets/script/utility.js"></script>
+<script src="assets/script/utility.js?v=3"></script>
 <script src="assets/script/master.js"></script>
 
 <script src="assets/vendor/pnotify/dist/pnotify.js"></script>

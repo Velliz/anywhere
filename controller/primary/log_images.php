@@ -132,6 +132,7 @@ class log_images extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\log_imagesContracts::SearchDataPagination($keyword);
     }
@@ -147,6 +148,27 @@ class log_images extends Service
 
         $param = Request::JsonBody();
         //post addition filter here
+        $keyword['user_id'] = $this->user['id'];
+        if (isset($param['images_id'])) {
+            $keyword['images_id'] = $param['images_id'];
+        }
+        if (isset($param['range'])) {
+            $range = explode(' - ', $param['range']);
+            if (sizeof($range) !== 2) {
+                throw new Exception($this->say('INVALID_RANGE'));
+            }
+
+            $start = DateTime::createFromFormat('d/m/Y', $range[0]);
+            $end = DateTime::createFromFormat('d/m/Y', $range[1]);
+            if (!$start instanceof DateTime) {
+                throw new Exception($this->say('INVALID_RANGE'));
+            }
+            if (!$end instanceof DateTime) {
+                throw new Exception($this->say('INVALID_RANGE'));
+            }
+
+            $keyword['*'] = " AND DATE(sent_at) BETWEEN DATE('{$start->format('Y-m-d')}') AND DATE('{$end->format('Y-m-d')}') ";
+        }
 
         $data['log_images'] = \model\primary\log_imagesContracts::SearchData($keyword);
         return $data;
@@ -162,6 +184,7 @@ class log_images extends Service
         $keyword = [];
 
         //post addition filter here
+        $keyword['user_id'] = $this->user['id'];
 
         return \model\primary\log_imagesContracts::GetDataTable($keyword);
     }

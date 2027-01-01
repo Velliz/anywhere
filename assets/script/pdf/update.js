@@ -18,12 +18,11 @@ $(function () {
     let cssexternal_editor;
     let phpscript_editor;
 
+    page_state('loading');
     ajax_get(
         `pdf/${id_pdf}`,
         null,
         function (result) {
-            NProgress.done();
-
             let pdf = result.pdf;
 
             reportname = $(`input[name=reportname]`).val(pdf.report_name);
@@ -37,60 +36,21 @@ $(function () {
             requestsample = $(`textarea[name=requestsample]`).val(pdf.request_sample);
             phpscript = $(`textarea[name=phpscript]`).val(pdf.php_script);
 
-            requestsample_editor = CodeMirror.fromTextArea(document.getElementById("requestsample"), {
-                lineNumbers: true,
-                name: "javascript",
-                mode: "javascript",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
+            requestsample_editor = code_editor('requestsample', 'javascript');
 
-            cssexternal_editor = CodeMirror.fromTextArea(document.getElementById("cssexternal"), {
-                lineNumbers: true,
-                name: "htmlmixed",
-                mode: "htmlmixed",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
+            cssexternal_editor = code_editor('cssexternal', 'htmlmixed');
 
-            phpscript_editor = CodeMirror.fromTextArea(document.getElementById("phpscript"), {
-                lineNumbers: true,
-                name: "php",
-                mode: "text/x-php",
-                extraKeys: {
-                    "F11": function (cm) {
-                        cm.setOption("fullScreen", !cm.getOption("fullScreen"));
-                    },
-                    "Esc": function (cm) {
-                        if (cm.getOption("fullScreen")) cm.setOption("fullScreen", false);
-                    }
-                }
-            });
+            phpscript_editor = code_editor('phpscript', 'text/x-php');
+
+            page_state('ready');
         },
         function (xhr, error) {
-            NProgress.done();
-
-            if (error === 'error') {
-                pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-            }
+            page_state('error', ajax_message(xhr, error));
         }
     );
 
     let btn_submit = $('button[name=submit]').on('click', function () {
-        btn_submit.prop('disabled', true);
-        btn_submit.html('Menyimpan...');
+        button_loading(btn_submit, 'Menyimpan...');
         ajax_post(
             `pdf/${id_pdf}/update`,
             {
@@ -106,23 +66,15 @@ $(function () {
             },
             null,
             function (result) {
-                NProgress.done();
-
                 let pdf = result.pdf;
                 pnotify(`Template updated`, `New template "${pdf.report_name}" successfully updated!`, 'success');
 
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             },
             function (xhr, error) {
-                NProgress.done();
+                ajax_error(`Template error`, xhr, error);
 
-                if (error === 'error') {
-                    pnotify(`Template error`, xhr.responseJSON.exception.message, 'error');
-                }
-
-                btn_submit.prop('disabled', false);
-                btn_submit.html('Simpan Konfigurasi');
+                button_reset(btn_submit);
             }
         );
     });

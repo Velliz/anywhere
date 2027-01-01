@@ -18,7 +18,7 @@ class log_imagesContracts extends log_images implements ModelContracts
 
     public static function GetData()
     {
-        $sql = "SELECT id, images_id, user_id, processing_time
+        $sql = "SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0";
         return DBI::Prepare($sql)->GetData();
@@ -26,7 +26,7 @@ class log_imagesContracts extends log_images implements ModelContracts
 
     public static function GetById($id)
     {
-        $sql = "SELECT id, images_id, user_id, processing_time, result_data
+        $sql = "SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0 AND id = @1";
         return DBI::Prepare($sql)->FirstRow($id);
@@ -76,7 +76,7 @@ class log_imagesContracts extends log_images implements ModelContracts
 
     public static function GetLastData()
     {
-        $sql = "SELECT id, images_id, user_id, processing_time
+        $sql = "SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0
         ORDER BY id DESC
@@ -94,7 +94,7 @@ class log_imagesContracts extends log_images implements ModelContracts
                 $strings .= \plugins\SqlFilter::Condition($column, $values);
             }
         }
-        $sql = sprintf("SELECT id, images_id, user_id, processing_time
+        $sql = sprintf("SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0 %s;", $strings);
         return DBI::Prepare($sql)->GetData();
@@ -114,7 +114,7 @@ class log_imagesContracts extends log_images implements ModelContracts
             }
         }
 
-        $sql = sprintf("SELECT id, images_id, user_id, processing_time
+        $sql = sprintf("SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0 %s;", $strings);
 
@@ -137,7 +137,8 @@ class log_imagesContracts extends log_images implements ModelContracts
             "id", //0
             "images_id", //1
             "user_id", //2
-            "processing_time", //3
+            "sent_at", //3
+            "processing_time", //4
         ));
 
         $strings = "";
@@ -149,7 +150,7 @@ class log_imagesContracts extends log_images implements ModelContracts
             }
         }
 
-        $sql = sprintf("SELECT id, images_id, user_id, processing_time
+        $sql = sprintf("SELECT id, images_id, user_id, sent_at, processing_time
         FROM log_images
         WHERE dflag = 0 %s;", $strings);
 

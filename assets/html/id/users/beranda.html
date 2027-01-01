@@ -1,277 +1,322 @@
 {!css(<link rel="stylesheet" type="text/css" href="assets/vendor/datatables/datatables.css"/>)}
 {!css(<link rel="stylesheet" type="text/css" href="assets/vendor/datatables/Buttons-1.6.1/css/buttons.bootstrap.css"/>)}
+{!css(<link rel="stylesheet" type="text/css" href="assets/styles/users/beranda.css?v=2"/>)}
 
 <div class="container content-main">
-    <div class="page-hero">
-        <div class="row">
-            <div class="col-md-8">
-                <h1 class="page-title">Selamat datang, <span class="auth-name"></span>!</h1>
-                <p class="page-subtitle">Kelola template output Anda dan pantau performa layanan dari satu tempat.</p>
-            </div>
-            <div class="col-md-4">
-                <div class="stat-card">
-                    <div class="stat-label">Paket Aktif</div>
-                    <div class="stat-value auth-status"></div>
-                    <div class="stat-meta">Batas template: <span class="auth-limitations"></span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="section-head">
-        <h2 class="section-title">Layanan Anda</h2>
-        <p class="section-subtitle">Kelola template dan konfigurasi untuk setiap layanan.</p>
-    </div>
-    <div class="panel-group" id="accordion">
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse1">
-                        Pembuat PDF
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse1" class="panel-collapse collapse in">
-                <div class="panel-body">
-                    <table id="pdf-table" class="table table-bordered full-width">
-                        <thead>
-                        <tr>
-                            <th>Nama template</th>
-                            <th>Ukuran kertas</th>
-                            <th>Orientasi</th>
-                            <th>Aksi</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan PDF</b></p>
-                        <p>HTML tidak perlu menyertakan tag `head` atau `body`. Gunakan elemen konten seperti `div` atau `table` dan pastikan semua tag ditutup dengan benar.</p>
-                        <p>Pastikan CSS valid saat memakai variabel JSON. Hindari deklarasi kosong seperti `color: ;` atau `background: ;`. Gunakan nilai default misalnya `color: #000000; background: #0067AA;`.</p>
-                        <p>Proses rendering menggunakan tag PTE {!}. Dokumentasi tersedia di https://github.com/Velliz/pte</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse2">
-                        Pembuat Spreadsheet
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse2" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="excel-table" class="table table-bordered full-width">
-                        <thead>
-                        <tr>
-                            <th>Nama template</th>
-                            <th>Metode HTTP</th>
-                            <th>Aksi</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Spreadsheet</b></p>
-                        <p>Tentukan spesifikasi kolom dan data JSON agar hasil ekspor konsisten.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse3">
-                        Layanan Email (SMTP)
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse3" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="mail-table" class="table table-bordered full-width">
-                        <thead>
-                        <tr>
-                            <th>Nama template</th>
-                            <th>Pengirim</th>
-                            <th>Host</th>
-                            <th>Aksi</th>
-                        </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Email</b></p>
-                        <p>Pastikan kredensial SMTP valid dan template HTML telah diuji.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse4">
-                        Tanda Tangan Digital (Self-Signed)
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse4" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="digitalsign-table" class="table table-bordered">
-                        <thead>
-                        <tr>
-                            <th>Nama</th>
-                            <th>Email</th>
-                            <th>Tipe</th>
-                            <th>Jenis kelamin</th>
-                            <th>Organisasi</th>
-                            <th>Unit kerja</th>
-                            <th>Posisi</th>
-                            <th width="170">Aksi</th>
-                        </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Tanda Tangan Digital</b></p>
-                        <p>Lengkapi data pengguna agar proses verifikasi berjalan lancar.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse5">
-                        Gambar
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse5" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="image-table" class="table table-bordered">
-                        <thead>
-                        <tr>
-                            <th>Nama gambar</th>
-                            <th>Placeholder</th>
-                            <th>Tipe</th>
-                            <th>Koordinat</th>
-                            <th>Aksi</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Gambar</b></p>
-                        <p>Gunakan placeholder beresolusi tinggi agar hasil komposisi tetap tajam.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse6">
-                        Pembuat QR Code
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse6" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table class="table table-bordered table-responsive">
-                        <thead>
-                        <tr>
-                            <th>Opsi</th>
-                            <th>Nilai</th>
-                            <th>Contoh</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                            <td>Label</td>
-                            <td>Nama, email, atau id</td>
-                            <td><a href="{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&label=Anywhere">{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&label=Anywhere</a></td>
-                        </tr>
-                        <tr>
-                            <td>Ukuran</td>
-                            <td>300 hingga 1000</td>
-                            <td><a href="{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=300&label=Anywhere">{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=300&label=Anywhere</a></td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    <div class="text-center">
-                        <img src="{!url()}qr/render?data=admin@example.co.id&size=400&label=Anywhere" alt="qr codes" width="100" height="100">
-                    </div>
-                    <br/>
-                    <div class="alert alert-info text-center">
-                        <p><b>API URL</b></p>
-                        <p><a target="_blank" href="{!url()}qr/render?data=your_data_to_qr&label=Anywhere">{!url()}qr/render?data=[data]&label=Anywhere</a></p>
-                    </div>
+    <div class="console">
+        <nav class="console-nav" aria-label="Layanan">
+            <a href="{!url()}beranda#overview" data-panel="overview" class="service-overview" aria-current="page">
+                <i class="fa fa-bar-chart" aria-hidden="true"></i> <span>Overview</span>
+            </a>
+            <a href="{!url()}beranda#pdf" data-panel="pdf" class="service-pdf">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i> <span>PDF</span>
+            </a>
+            <a href="{!url()}beranda#excel" data-panel="excel" class="service-excel">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i> <span>Spreadsheet</span>
+            </a>
+            <a href="{!url()}beranda#word" data-panel="word" class="service-word">
+                <i class="fa fa-file-word-o" aria-hidden="true"></i> <span>Word</span>
+            </a>
+            <a href="{!url()}beranda#mail" data-panel="mail" class="service-mail">
+                <i class="fa fa-envelope-o" aria-hidden="true"></i> <span>Email (SMTP)</span>
+            </a>
+            <a href="{!url()}beranda#images" data-panel="images" class="service-images">
+                <i class="fa fa-picture-o" aria-hidden="true"></i> <span>Gambar</span>
+            </a>
+            <a href="{!url()}beranda#sign" data-panel="sign" class="service-sign">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i> <span>Tanda tangan digital</span>
+            </a>
+            <a href="{!url()}beranda#qr" data-panel="qr" class="service-qr">
+                <i class="fa fa-qrcode" aria-hidden="true"></i> <span>QR code</span>
+            </a>
+            <a href="{!url()}beranda#variable" data-panel="variable" class="service-variable">
+                <i class="fa fa-code" aria-hidden="true"></i> <span>Variabel kustom</span>
+            </a>
+        </nav>
 
+        <div class="console-main">
+        <section id="panel-overview" class="console-panel service-overview">
+            <header class="console-head">
+                <div>
+                    <h1>Selamat datang, <span class="auth-name"></span></h1>
+                    <p>Pemakaian layanan Anda dalam 30 hari terakhir.</p>
                 </div>
-            </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse7">
-                        Variabel Kustom
-                    </a>
-                </h4>
-            </div>
-            <div id="collapse7" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="var-table" class="table table-bordered">
+            </header>
+
+            <div class="overview-state"></div>
+            <div class="overview-body" hidden>
+                <div class="overview-top">
+                    <div class="overview-hero">
+                        <div class="overview-label">Pemanggilan API, 30 hari terakhir</div>
+                        <div class="overview-hero-value" data-value="recent"></div>
+                        <div class="overview-meta" data-value="delta"></div>
+                    </div>
+                    <dl class="overview-tiles">
+                        <div><dt>Pemanggilan sejak awal</dt><dd data-value="all"></dd></div>
+                        <div><dt>Template tersimpan</dt><dd data-value="templates"></dd></div>
+                        <div><dt>Tanda tangan tercatat</dt><dd data-value="signs"></dd></div>
+                        <div><dt>Paket aktif</dt><dd class="auth-status"></dd><dd class="overview-meta">Batas template: <span class="auth-limitations"></span></dd></div>
+                    </dl>
+                </div>
+
+                <h2 id="overview-daily">Pemanggilan per hari</h2>
+                <div class="overview-chart" role="group" tabindex="0" aria-labelledby="overview-daily" aria-describedby="overview-hint"></div>
+                <p id="overview-hint" class="sr-only">Gunakan panah kiri dan kanan untuk membaca angka setiap hari.</p>
+                <p class="sr-only" role="status" data-value="reading"></p>
+                <details class="overview-table">
+                    <summary>Lihat angka per hari</summary>
+                    <div class="overview-scroll"><table class="table"><thead></thead><tbody></tbody></table></div>
+                </details>
+
+                <h2>Per layanan</h2>
+                <div class="overview-scroll">
+                    <table class="overview-services">
                         <thead>
-                            <tr>
-                                <th>Variabel</th>
-                            </tr>
+                        <tr>
+                            <th>Layanan</th>
+                            <th>30 hari terakhir</th>
+                            <th class="number">Sejak awal</th>
+                            <th class="number">Template</th>
+                        </tr>
                         </thead>
                         <tbody></tbody>
                     </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Variabel</b></p>
-                        <p>Gunakan variabel global untuk menyederhanakan nilai yang berulang di template.</p>
-                    </div>
+                </div>
+                <p class="overview-meta">QR code dan pengubahan berkas ke PDF tidak dicatat, jadi tidak termasuk di sini.</p>
+            </div>
+        </section>
+
+        <section id="panel-pdf" class="console-panel service-pdf" hidden>
+            <header class="console-head">
+                <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Pembuat PDF</h1>
+                    <p>Dokumen PDF dari template HTML dan CSS.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="pdf-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Nama template</th>
+                        <th>Ukuran kertas</th>
+                        <th>Orientasi</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan PDF</b></p>
+                    <p>HTML tidak perlu menyertakan tag `head` atau `body`. Gunakan elemen konten seperti `div` atau `table` dan pastikan semua tag ditutup dengan benar.</p>
+                    <p>Pastikan CSS valid saat memakai variabel JSON. Hindari deklarasi kosong seperti `color: ;` atau `background: ;`. Gunakan nilai default misalnya `color: #000000; background: #0067AA;`.</p>
+                    <p>Proses rendering menggunakan tag PTE {!}. Dokumentasi tersedia di https://github.com/Velliz/pte</p>
                 </div>
             </div>
-        </div>
-        <div class="panel panel-default panel-modern">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse8">
-                        Pembuat Word
-                    </a>
-                </h4>
+        </section>
+
+        <section id="panel-excel" class="console-panel service-excel" hidden>
+            <header class="console-head">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Pembuat Spreadsheet</h1>
+                    <p>Berkas .xlsx dari susunan kolom dan data JSON.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="excel-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Nama template</th>
+                        <th>Metode</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Spreadsheet</b></p>
+                    <p>Tentukan spesifikasi kolom dan data JSON agar hasil ekspor konsisten.</p>
+                </div>
             </div>
-            <div id="collapse8" class="panel-collapse collapse">
-                <div class="panel-body">
-                    <table id="word-table" class="table table-bordered full-width">
-                        <thead>
+        </section>
+
+        <section id="panel-word" class="console-panel service-word" hidden>
+            <header class="console-head">
+                <i class="fa fa-file-word-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Pembuat Word</h1>
+                    <p>Dokumen .docx dari template Word Anda.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="word-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Nama template</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Word</b></p>
+                    <p>Tulis penanda data di berkas .docx sebagai ${nama}. Contohnya ada di <a href="{!url()}guide#word">panduan Word</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-mail" class="console-panel service-mail" hidden>
+            <header class="console-head">
+                <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Layanan Email (SMTP)</h1>
+                    <p>Email dari template HTML lewat server SMTP Anda.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="mail-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Nama template</th>
+                        <th>Pengirim</th>
+                        <th>Host</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Email</b></p>
+                    <p>Pastikan kredensial SMTP valid dan template HTML telah diuji.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-images" class="console-panel service-images" hidden>
+            <header class="console-head">
+                <i class="fa fa-picture-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Gambar</h1>
+                    <p>Menempelkan gambar ke area tertentu pada gambar dasar.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="image-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Nama gambar</th>
+                        <th>Placeholder</th>
+                        <th>Metode</th>
+                        <th>Area</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Gambar</b></p>
+                    <p>Gunakan placeholder beresolusi tinggi agar hasil komposisi tetap tajam.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-sign" class="console-panel service-sign" hidden>
+            <header class="console-head">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                <div>
+                    <h1>Tanda Tangan Digital (Self-Signed)</h1>
+                    <p>Penandatangan dan halaman verifikasi dokumen.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="digitalsign-table" class="table service-table full-width">
+                    <thead>
+                    <tr>
+                        <th>Penandatangan</th>
+                        <th>Tipe</th>
+                        <th>Organisasi</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Tanda Tangan Digital</b></p>
+                    <p>Lengkapi data pengguna agar proses verifikasi berjalan lancar.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-qr" class="console-panel service-qr" hidden>
+            <header class="console-head">
+                <i class="fa fa-qrcode" aria-hidden="true"></i>
+                <div>
+                    <h1>Pembuat QR Code</h1>
+                    <p>QR code langsung dari alamat, tanpa template.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table class="table table-bordered table-responsive">
+                    <thead>
+                    <tr>
+                        <th>Opsi</th>
+                        <th>Nilai</th>
+                        <th>Contoh</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Label</td>
+                        <td>Nama, email, atau id</td>
+                        <td><a href="{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&label=Anywhere">{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&label=Anywhere</a></td>
+                    </tr>
+                    <tr>
+                        <td>Ukuran</td>
+                        <td>300 hingga 1000</td>
+                        <td><a href="{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=300&label=Anywhere">{!url()}qr/render?data=05b810384abc26a2365e1108501534a2&size=300&label=Anywhere</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="text-center">
+                    <img src="{!url()}qr/render?data=admin@example.co.id&size=400&label=Anywhere" alt="qr codes" width="100" height="100">
+                </div>
+                <div class="alert alert-info text-center">
+                    <p><b>API URL</b></p>
+                    <p><a target="_blank" href="{!url()}qr/render?data=your_data_to_qr&label=Anywhere">{!url()}qr/render?data=[data]&label=Anywhere</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-variable" class="console-panel service-variable" hidden>
+            <header class="console-head">
+                <i class="fa fa-code" aria-hidden="true"></i>
+                <div>
+                    <h1>Variabel Kustom</h1>
+                    <p>Nilai yang dipakai berulang di template.</p>
+                </div>
+            </header>
+            <div class="console-body">
+                <table id="var-table" class="table service-table full-width">
+                    <thead>
                         <tr>
-                            <th>Nama template</th>
+                            <th>Variabel</th>
+                            <th>Nilai</th>
                             <th>Aksi</th>
                         </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                    <br/>
-                    <div class="well well-sm no-shadow">
-                        <p><b>Catatan Word</b></p>
-                        <p>Rendering menggunakan tag PTE {!}. Dokumentasi tersedia di https://github.com/Velliz/pte</p>
-                    </div>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="well well-sm no-shadow">
+                    <p><b>Catatan Variabel</b></p>
+                    <p>Gunakan variabel global untuk menyederhanakan nilai yang berulang di template.</p>
                 </div>
             </div>
+        </section>
         </div>
     </div>
 </div>
@@ -283,5 +328,6 @@
 <script src="assets/vendor/bootbox/bootbox.min.js"></script>
 )}
 
-{!js(<script src="assets/script/auth.js"></script>)}
-{!js(<script src="assets/script/users/beranda.js"></script>)}
+{!js(<script src="assets/script/auth.js?v=2"></script>)}
+{!js(<script src="assets/script/users/beranda.js?v=2"></script>)}
+{!js(<script src="assets/script/users/overview.js"></script>)}

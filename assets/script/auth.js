@@ -1,12 +1,17 @@
 //auth check process
 $(function () {
 
+    //pages marked data-public are open to guests, who get the guest menu
+    let is_public = $('[data-public]').length > 0;
+    if (is_public && !localStorage.getItem('bearer')) {
+        $('.guest-menu').show();
+        return;
+    }
+
     ajax_get(
         `users/data`,
         null,
         function (result) {
-            NProgress.done();
-
             let status = result.status;
             let message = result.message;
             let data = result.data;
@@ -28,12 +33,19 @@ $(function () {
             }
         },
         function (xhr, result) {
-            NProgress.done();
-
-            if (result === 'error') {
+            if (is_session_error(xhr) && is_public) {
                 localStorage.clear();
-                location.replace('/');
+                $('.guest-menu').show();
+                return;
             }
+            if (is_session_error(xhr)) {
+                session_expired();
+                return;
+            }
+            //offline or server trouble: keep the session, the login may still be valid
+            $('.auth-menu').show();
+            $('.auth-username, .auth-name, .auth-status, .auth-limitations').text('-');
+            ajax_error('Gagal memuat data akun', xhr, result);
         },
     );
 

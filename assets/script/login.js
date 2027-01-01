@@ -2,19 +2,26 @@ $(function () {
     let username = $('input[name=username]');
     let password = $('input[name=password]');
     let login_submit = $('.login-submit');
+    let box = $('.ajax-login-error');
 
-    login_submit.on('click', function () {
+    $('.guest-menu').show();
+
+    $('.login-form').on('submit', function (e) {
+        e.preventDefault();
+        if (login_submit.prop('disabled')) {
+            return;
+        }
         if (username.val().length === 0) {
-            $('.ajax-login-error').show();
-            $('.ajax-login-error-message').html(`Please input your username`);
-            return false;
+            form_message(box, 'danger', 'Isi nama pengguna Anda.', username);
+            return;
         }
         if (password.val().length === 0) {
-            $('.ajax-login-error').show();
-            $('.ajax-login-error-message').html(`Please input your password`);
-            return false;
+            form_message(box, 'danger', 'Isi kata sandi Anda.', password);
+            return;
         }
 
+        form_message_clear(box);
+        button_loading(login_submit, 'Memproses...');
         ajax_post(
             `users/login`,
             {
@@ -27,22 +34,21 @@ $(function () {
                 let message = response.message;
                 let data = response.data;
 
-                if (status === 'error') {
-                    $('.ajax-login-error').show();
-                    $('.ajax-login-error-message').html(message);
-                    return false;
-                }
                 if (status === 'success') {
-                    $('.ajax-login-error').show();
-                    $('.ajax-login-error-message').html(message);
+                    //the button stays busy until the dashboard opens
+                    form_message(box, 'success', message);
 
                     localStorage.setItem('bearer', data.bearer);
                     location.replace('/beranda');
+                    return;
                 }
+
+                button_reset(login_submit);
+                form_message(box, 'danger', message);
             },
-            function (response) {
-                $('.ajax-login-error').show();
-                $('.ajax-login-error-message').html(response);
+            function (xhr, error) {
+                button_reset(login_submit);
+                form_message(box, 'danger', ajax_message(xhr, error));
             },
         );
     });

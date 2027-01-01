@@ -1,34 +1,46 @@
-{!css(
-<link href="assets/global/css/register.css" rel="stylesheet">)}
+{!css(<link href="assets/global/css/pages.css" rel="stylesheet">)}
 
-<div class="register-page">
-    <div class="form">
-        <h3 class="auth-title">Pendaftaran Anywhere</h3>
-        <p class="text-danger small">*Gunakan email aktif untuk verifikasi.</p>
-        <hr>
-        <div>
-            <div class="alert alert-danger ajax-register" style="display: none;">
-                <span class="ajax-register-message"></span>
-            </div>
-
-            <input type="text" name="name" placeholder="Nama lengkap" value="" required/>
-            <input type="email" name="email" placeholder="Email" value="" required/>
-            <input type="text" name="username" placeholder="Nama pengguna" value="" required/>
-            <div class="row">
-                <div class="col-lg-6">
-                    <input type="password" name="password" placeholder="Kata sandi" required/>
-                </div>
-                <div class="col-lg-6">
-                    <input type="password" name="repeat_password" placeholder="Ulangi kata sandi" required/>
-                </div>
-            </div>
-            <br>
-            <button type="submit" name="register-submit" class="register-submit">Daftar</button>
-
-            <p class="message">Sudah punya akun? <a href="{!url()}login">Masuk</a></p>
+<div class="auth-page" data-public>
+    <div class="auth-card">
+        <h1>Buat akun</h1>
+        <p class="auth-sub">Sudah punya akun? <a href="{!url()}login">Masuk</a></p>
+        <div class="alert alert-danger ajax-register" role="alert" style="display: none;">
+            <span class="ajax-register-message"></span>
         </div>
+        <form class="register-form" method="post" novalidate>
+            <div class="form-group">
+                <label for="name">Nama lengkap</label>
+                <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="username">Nama pengguna</label>
+                <input type="text" class="form-control" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint" required>
+                <p class="help-block" id="username-hint">Huruf, angka, titik, strip, atau garis bawah. Minimal 3 karakter.</p>
+            </div>
+            <div class="form-group">
+                <label for="password">Kata sandi</label>
+                <div class="password-field">
+                    <input type="password" class="form-control" id="password" name="password" autocomplete="new-password" aria-describedby="password-hint" required>
+                    <button type="button" class="password-toggle" aria-controls="password" aria-pressed="false">Lihat</button>
+                </div>
+                <p class="help-block" id="password-hint">Minimal 8 karakter.</p>
+            </div>
+            <div class="form-group">
+                <label for="repeat_password">Ulangi kata sandi</label>
+                <div class="password-field">
+                    <input type="password" class="form-control" id="repeat_password" name="repeat_password" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" aria-controls="repeat_password" aria-pressed="false">Lihat</button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block register-submit">Buat akun</button>
+            <p class="auth-terms">Dengan membuat akun, Anda menyetujui <a href="{!url()}terms">ketentuan layanan</a> dan <a href="{!url()}privacy">kebijakan privasi</a>.</p>
+        </form>
     </div>
 </div>
 
 {!js(
-<script src="assets/script/register.js"></script>)}
+<script src="assets/script/register.js?v=2"></script>)}

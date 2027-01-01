@@ -481,14 +481,6 @@
                 "POST"
             ]
         ],
-        "images/timeline/{?}/{?}/{?}" => [
-            "controller" => "images",
-            "function" => "timelinerender",
-            "accept" => [
-                "GET",
-                "POST"
-            ]
-        ],
         "images/update/{?}" => [
             "controller" => "images",
             "function" => "update",
@@ -1261,6 +1253,13 @@
             "function" => "login",
             "accept" => [
                 "POST"
+            ]
+        ],
+        "users/overview" => [
+            "controller" => "primary\\users",
+            "function" => "overview",
+            "accept" => [
+                "GET"
             ]
         ],
         "users/search" => [

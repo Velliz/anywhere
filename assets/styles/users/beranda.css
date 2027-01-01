@@ -1,0 +1,575 @@
+/* Each service keeps one color: sidebar icon, panel heading and overview bar */
+.service-overview { --service: #172033; }
+.service-pdf { --service: #dc2626; }
+.service-excel { --service: #15803d; }
+.service-word { --service: #2563eb; }
+.service-mail { --service: #d97706; }
+.service-images { --service: #7c3aed; }
+.service-sign { --service: #0e7490; }
+.service-qr { --service: #374151; }
+.service-variable { --service: #be185d; }
+
+/* Sidebar */
+.console {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 48px;
+}
+
+.console-nav {
+    position: sticky;
+    top: 74px;
+}
+
+.console-nav a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: #374151;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.console-nav a + a {
+    margin-top: 2px;
+}
+
+.console-nav a:hover {
+    background: #e8edf5;
+    color: #111827;
+    text-decoration: none;
+}
+
+.console-nav a[aria-current] {
+    background: #fff;
+    box-shadow: 0 0 0 1px #d5dde8;
+    color: #111827;
+    font-weight: 700;
+}
+
+.console-nav .fa,
+.console-head > .fa {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--service);
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Panels */
+.console-panel {
+    padding: 28px 32px 32px;
+    background: #fff;
+    border: 1px solid #d5dde8;
+    border-radius: 12px;
+}
+
+.console-panel[hidden],
+.overview-body[hidden] {
+    display: none;
+}
+
+.console-head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.console-head > .fa {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+}
+
+.console-head h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.console-head p {
+    margin: 2px 0 0;
+    color: #4b5563;
+    font-size: 16px;
+}
+
+.console-body {
+    overflow-x: auto;
+}
+
+.console-body .well {
+    margin: 24px 0 0;
+}
+
+.console-body td a {
+    overflow-wrap: anywhere;
+}
+
+/* Template tables */
+.service-table.table > thead > tr > th {
+    padding: 10px 12px;
+    background: none;
+    border-bottom: 1px solid #cbd5e1;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.service-table.table > tbody > tr > td {
+    padding: 12px;
+    border-top: 0;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.service-table.table > tbody > tr:hover > td {
+    background: #f5f7fb;
+}
+
+.service-table td b {
+    font-size: 16px;
+}
+
+.service-table td small {
+    display: block;
+    color: #5b6474;
+    font-size: 13px;
+}
+
+.service-table td b,
+.service-table td small {
+    overflow-wrap: anywhere;
+}
+
+.service-table code {
+    padding: 0;
+    background: none;
+    color: #111827;
+    font-size: 14px;
+}
+
+.service-table textarea.form-control {
+    width: 100%;
+    min-width: 280px;
+    min-height: 36px;
+    resize: vertical;
+}
+
+.row-tag {
+    padding: 3px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.service-table .row-nowrap {
+    white-space: nowrap;
+}
+
+.row-empty {
+    color: #5b6474;
+    font-style: italic;
+}
+
+/* a small sheet of paper in the template's orientation */
+.row-page {
+    display: inline-block;
+    width: 12px;
+    height: 16px;
+    margin: 0 8px 0 2px;
+    border: 2px solid var(--service);
+    border-radius: 2px;
+    vertical-align: -3px;
+}
+
+.row-page.is-landscape {
+    width: 16px;
+    height: 12px;
+    margin: 0 6px 0 0;
+    vertical-align: -1px;
+}
+
+.service-table.table .row-actions {
+    width: 1%;
+    text-align: right;
+}
+
+.row-actions > div {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.row-actions .btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.row-actions .btn-default .fa {
+    margin-right: 3px;
+    color: var(--service);
+}
+
+/* Overview */
+.overview-top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px;
+}
+
+.overview-label,
+.overview-tiles dt {
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.overview-hero-value {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.overview-meta,
+.overview-tiles dd.overview-meta {
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.overview-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    margin: 0;
+}
+
+.overview-tiles > div {
+    padding-left: 14px;
+    border-left: 1px solid #d5dde8;
+}
+
+.overview-tiles dd {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.overview-body h2 {
+    margin: 36px 0 16px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.overview-chart {
+    border-radius: 4px;
+}
+
+.overview-chart:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.45);
+    outline-offset: 6px;
+}
+
+.overview-plot {
+    position: relative;
+    height: 200px;
+    margin-top: 12px;
+}
+
+.overview-grid {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.overview-grid span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    color: #5b6474;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: right;
+    transform: translateY(-50%);
+    background: #fff;
+    padding-right: 8px;
+}
+
+.overview-columns {
+    position: absolute;
+    inset: 0 0 0 48px;
+    display: flex;
+}
+
+.overview-column {
+    flex: 1 1 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 1px;
+}
+
+.overview-column span {
+    width: 100%;
+    max-width: 20px;
+    border-radius: 4px 4px 0 0;
+    background: #2563eb;
+}
+
+.overview-column.is-active {
+    background: #eef2f8;
+}
+
+.overview-column.is-active span {
+    background: #1d4ed8;
+}
+
+.overview-axis {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0 0 48px;
+    color: #5b6474;
+    font-size: 13px;
+}
+
+.overview-tip {
+    position: absolute;
+    bottom: 100%;
+    z-index: 5;
+    margin-bottom: 4px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #172033;
+    color: #cbd5e1;
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.overview-tip strong {
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.overview-tip-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.overview-tip-row i {
+    width: 12px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--service);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.overview-tip-row b {
+    color: #fff;
+}
+
+.overview-table {
+    margin-top: 16px;
+}
+
+.overview-table summary {
+    display: list-item;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.overview-table .overview-scroll {
+    max-height: 320px;
+    margin-top: 12px;
+    overflow-y: auto;
+}
+
+.overview-scroll {
+    overflow-x: auto;
+}
+
+.console .number {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.overview-services {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.overview-services th {
+    padding: 0 12px 8px 0;
+    color: #4b5563;
+    font-weight: 400;
+}
+
+.overview-services td {
+    padding: 9px 12px 9px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.overview-services th:nth-child(2) {
+    width: 50%;
+}
+
+.overview-services th:last-child,
+.overview-services td:last-child {
+    padding-right: 0;
+}
+
+.overview-services a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #111827;
+    font-weight: 600;
+}
+
+.overview-services .fa {
+    width: 20px;
+    color: var(--service);
+    font-size: 18px;
+    text-align: center;
+}
+
+.overview-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-right: 56px;
+}
+
+.overview-bar span {
+    flex: none;
+    min-width: 4px;
+    height: 16px;
+    border-radius: 0 4px 4px 0;
+    background: var(--service);
+}
+
+.overview-bar b {
+    margin-right: -56px;
+}
+
+@media (max-width: 991px) {
+    .console {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .console-nav {
+        position: relative;
+        top: 0;
+        display: flex;
+        gap: 4px;
+        padding: 2px 2px 8px;
+        overflow-x: auto;
+    }
+
+    .console-nav a {
+        flex: none;
+    }
+
+    .console-nav a + a {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    /* rows become stacked blocks, so the buttons stay on screen */
+    .service-table.table,
+    .service-table.table > tbody,
+    .service-table.table > tbody > tr,
+    .service-table.table > tbody > tr > td {
+        display: block;
+        width: auto;
+    }
+
+    .service-table.table > thead {
+        display: none;
+    }
+
+    .service-table.table > tbody > tr {
+        padding: 14px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .service-table.table > tbody > tr:first-child {
+        border-top: 1px solid #cbd5e1;
+    }
+
+    .service-table.table > tbody > tr > td {
+        padding: 3px 0;
+        border: 0;
+    }
+
+    .service-table.table > tbody > tr:hover > td {
+        background: none;
+    }
+
+    .service-table.table .row-actions {
+        width: auto;
+        padding-top: 10px;
+        text-align: left;
+    }
+
+    .row-actions > div {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .row-actions .btn {
+        padding: 9px 12px;
+    }
+
+    .console-panel {
+        padding: 20px 16px 24px;
+    }
+
+    .overview-top {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .overview-hero-value {
+        font-size: 52px;
+    }
+
+    .overview-services th:nth-child(2) {
+        width: 36%;
+    }
+
+    .overview-bar {
+        flex-direction: column-reverse;
+        gap: 3px;
+        align-items: flex-start;
+        padding-right: 0;
+    }
+
+    .overview-bar span {
+        height: 10px;
+    }
+
+    .overview-bar b {
+        margin-right: 0;
+    }
+}

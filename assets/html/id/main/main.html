@@ -1,162 +1,161 @@
+{!css(<link href="assets/global/css/landing.css" rel="stylesheet">)}
 
-<!-- Header -->
-<header id="top" class="header">
-    <div class="text-vertical-center">
-        <h1>Anywhere</h1>
-        <h3>Platform Output-as-a-Service untuk mengubah data menjadi PDF, email, dokumen, QR, dan gambar.</h3>
-        <p class="lead" style="margin-top: 10px;">Bangun template output sekali, gunakan di banyak aplikasi.</p>
-        <br>
-        <a href="#about" class="btn btn-dark btn-lg btn-hero">Mulai eksplor</a>
-    </div>
-</header>
+<div class="landing" data-public>
+    <section class="lp-hero" id="top">
+        <div class="container">
+            <div class="lp-intro">
+                <h1>Kirim data, terima dokumen jadi.</h1>
+                <p>Rancang template sekali dengan HTML dan CSS. Setelah itu aplikasi Anda cukup mengirim JSON, dan Anywhere mengembalikan PDF, spreadsheet, Word, email, atau gambar.</p>
+                <div class="lp-actions">
+                    <a href="{!url()}register" class="btn btn-primary btn-lg">Buat akun</a>
+                    <a href="{!url()}#cara-kerja" class="btn btn-lg lp-btn-quiet">Lihat cara kerja</a>
+                </div>
+            </div>
 
-<!-- About -->
-<section id="about" class="about">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-                <div class="section-head">
-                    <h4 class="section-title">Mulai dalam hitungan menit</h4>
-                    <p class="section-subtitle">Panduan penggunaan Anywhere tersedia <a href="{!url()}guide">di sini</a>.</p>
+            <div class="lp-demo">
+                <div class="lp-data">
+                    <label for="demo-json">Data JSON, coba ubah isinya</label>
+                    <textarea id="demo-json" spellcheck="false" autocomplete="off" aria-describedby="demo-status">&#123;
+  "nomor": "INV-014",
+  "pelanggan": "Toko Melati",
+  "barang": [
+    &#123; "nama": "Kertas A4", "jumlah": 4, "harga": 52000 &#125;,
+    &#123; "nama": "Tinta hitam", "jumlah": 2, "harga": 85000 &#125;
+  ]
+&#125;</textarea>
+                    <p id="demo-status" class="lp-status" role="status">Simulasi di browser Anda. Tidak ada data yang dikirim.</p>
+                </div>
+                <div class="lp-paper" aria-label="Contoh hasil dokumen">
+                    <p class="lp-paper-title">Invoice</p>
+                    <dl>
+                        <dt>Nomor</dt>
+                        <dd><mark class="demo-nomor">INV-014</mark></dd>
+                        <dt>Kepada</dt>
+                        <dd><mark class="demo-pelanggan">Toko Melati</mark></dd>
+                    </dl>
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Barang</th>
+                            <th>Jumlah</th>
+                            <th>Harga</th>
+                        </tr>
+                        </thead>
+                        <tbody class="demo-barang">
+                        <tr>
+                            <td><mark>Kertas A4</mark></td>
+                            <td><mark>4</mark></td>
+                            <td><mark>52.000</mark></td>
+                        </tr>
+                        <tr>
+                            <td><mark>Tinta hitam</mark></td>
+                            <td><mark>2</mark></td>
+                            <td><mark>85.000</mark></td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="services" class="services bg-primary">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-lg-10 col-lg-offset-1">
-                <div class="section-head">
-                    <h2 class="section-title">Utility dan Layanan</h2>
-                    <p class="section-subtitle">Semua output inti untuk kebutuhan produk digital Anda.</p>
+    <section class="lp-section" id="cara-kerja">
+        <div class="container">
+            <h2>Cara kerja</h2>
+            <ol class="lp-steps">
+                <li>
+                    <h3>Rancang template</h3>
+                    <p>Tulis HTML dan CSS di editor browser, dengan pratinjau langsung. Tandai bagian yang berubah dengan tag.</p>
+                </li>
+                <li>
+                    <h3>Kirim JSON</h3>
+                    <p>Panggil satu alamat API dari bahasa pemrograman apa pun. Isi tag diambil dari data yang Anda kirim.</p>
+                </li>
+                <li>
+                    <h3>Terima dokumen</h3>
+                    <p>Hasilnya dibuka di browser atau diunduh. Setiap pembuatan tercatat di riwayat template.</p>
+                </li>
+            </ol>
+            <div class="lp-code">
+                <figure>
+                    <figcaption>Template HTML</figcaption>
+                    <pre>&lt;h1&gt;Invoice <mark>&#123;!nomor&#125;</mark>&lt;/h1&gt;
+&lt;p&gt;Kepada <mark>&#123;!pelanggan&#125;</mark>&lt;/p&gt;
+&lt;table&gt;
+  &lt;!--<mark>&#123;!barang&#125;</mark>--&gt;
+  &lt;tr&gt;
+    &lt;td&gt;<mark>&#123;!nama&#125;</mark>&lt;/td&gt;
+    &lt;td&gt;<mark>&#123;!jumlah&#125;</mark>&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;!--<mark>&#123;/barang&#125;</mark>--&gt;
+&lt;/table&gt;</pre>
+                </figure>
+                <figure>
+                    <figcaption>Panggilan API</figcaption>
+                    <pre>curl {!url()}pdf/render/<b>API_KEY</b>/<b>ID_TEMPLATE</b> \
+  --data-urlencode 'jsondata=&#123;
+    "nomor": "INV-014",
+    "pelanggan": "Toko Melati",
+    "barang": [
+      &#123;"nama": "Kertas A4", "jumlah": 4&#125;
+    ]
+  &#125;' \
+  --output invoice.pdf</pre>
+                </figure>
+            </div>
+            <p class="lp-more"><a href="{!url()}guide">Baca panduan lengkap untuk setiap jenis dokumen</a></p>
+        </div>
+    </section>
+
+    <section class="lp-section lp-services" id="layanan">
+        <div class="container">
+            <h2>Yang bisa Anda buat</h2>
+            <dl>
+                <div>
+                    <dt>PDF</dt>
+                    <dd>Invoice, laporan, dan surat dengan ukuran kertas serta orientasi pilihan Anda.</dd>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="service-item">
-                                <span class="fa-stack fa-4x">
-                                <i class="fa fa-circle fa-stack-2x"></i>
-                                <i class="fa fa-cloud fa-stack-1x text-primary"></i>
-                            </span>
-                            <h4>
-                                <strong>PDF</strong>
-                            </h4>
-                            <p>Ubah data JSON menjadi PDF siap cetak.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="service-item">
-                                <span class="fa-stack fa-4x">
-                                <i class="fa fa-circle fa-stack-2x"></i>
-                                <i class="fa fa-compass fa-stack-1x text-primary"></i>
-                            </span>
-                            <h4>
-                                <strong>E-Mail</strong>
-                            </h4>
-                            <p>Bangun template email berbasis data.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="service-item">
-                                <span class="fa-stack fa-4x">
-                                <i class="fa fa-circle fa-stack-2x"></i>
-                                <i class="fa fa-flask fa-stack-1x text-primary"></i>
-                            </span>
-                            <h4>
-                                <strong>QR Code</strong>
-                            </h4>
-                            <p>Generate QR Code cepat dan konsisten.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="service-item">
-                                <span class="fa-stack fa-4x">
-                                <i class="fa fa-circle fa-stack-2x"></i>
-                                <i class="fa fa-shield fa-stack-1x text-primary"></i>
-                            </span>
-                            <h4>
-                                <strong>Image</strong>
-                            </h4>
-                            <p>Otomasi komposisi dan pemrosesan gambar.</p>
-                        </div>
-                    </div>
+                <div>
+                    <dt>Spreadsheet</dt>
+                    <dd>Ekspor data ke .xlsx dengan spesifikasi kolom yang tetap.</dd>
                 </div>
+                <div>
+                    <dt>Word</dt>
+                    <dd>Isi dokumen .docx yang sudah ada dengan data dari aplikasi.</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>Template email HTML yang dikirim lewat server SMTP Anda sendiri.</dd>
+                </div>
+                <div>
+                    <dt>Gambar</dt>
+                    <dd>Gabungkan gambar dengan placeholder dan area potong yang sudah diatur.</dd>
+                </div>
+                <div>
+                    <dt>QR code</dt>
+                    <dd>Buat QR code dari teks atau tautan, dengan label bila perlu.</dd>
+                </div>
+                <div>
+                    <dt>Tanda tangan digital</dt>
+                    <dd>Tanda tangan mandiri (self-signed) dengan halaman verifikasi dokumen.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="lp-section lp-start">
+        <div class="container">
+            <div>
+                <h2>Mulai dari template pertama Anda</h2>
+                <p>Buat akun di sini, atau pasang Anywhere di server sendiri. Kodenya terbuka dengan lisensi MIT.</p>
+            </div>
+            <div class="lp-actions">
+                <a href="{!url()}register" class="btn btn-primary btn-lg">Buat akun</a>
+                <a href="https://github.com/Velliz/anywhere" class="btn btn-default btn-lg">Lihat di GitHub</a>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- Callout -->
-<aside class="callout">
-    <div class="text-vertical-center">
-        <p class="lead">Percepat pengembangan aplikasi dengan output data yang rapi, konsisten, dan siap produksi.</p>
-        <p>Terintegrasi dengan JSON, template HTML/CSS, dan API yang mudah digunakan.</p>
-    </div>
-</aside>
-
-<!-- Call to Action -->
-<aside class="call-to-action bg-primary">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-                <h3>Masuk atau daftar untuk mulai membuat template pertama Anda.</h3>
-                <a href="{!url()}login" class="btn btn-lg btn-light btn-hero">Masuk</a>
-                <a href="{!url()}register" class="btn btn-lg btn-dark btn-hero">Daftar</a>
-            </div>
-        </div>
-    </div>
-</aside>
-
-<footer class="footer-bs" style="padding: 40px 20px; margin-top: 20px;">
-    <div class="container">
-        <div class="row">
-            <!-- Brand Section -->
-            <div class="col-md-3 footer-brand animated fadeInLeft">
-                <h2 style="margin-top: 0;">Anywhere</h2>
-                <p style="font-size: 13px; line-height: 1.6;">Your one-stop solution for effortless output generation in applications, with powerful tools to create professional-grade PDFs, Excel sheets, and QR codes.</p>
-                <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
-                <p style="font-size: 12px;">&copy; 2024 Anywhere, All rights reserved</p>
-            </div>
-
-            <!-- Menu Section -->
-            <div class="col-md-4 footer-nav animated fadeInUp">
-                <h4 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px;">Menu</h4>
-                <div class="col-md-12" style="padding-left: 0;">
-                    <ul class="list" style="list-style: none; padding-left: 0;">
-                        <li style="margin-bottom: 8px;"><a href="{!url()}about" target="_blank"><span class="glyphicon glyphicon-chevron-right" style="font-size: 10px; margin-right: 5px;"></span> About Us</a></li>
-                        <li style="margin-bottom: 8px;"><a href="{!url()}contacts" target="_blank"><span class="glyphicon glyphicon-chevron-right" style="font-size: 10px; margin-right: 5px;"></span> Contacts</a></li>
-                        <li style="margin-bottom: 8px;"><a href="{!url()}terms" target="_blank"><span class="glyphicon glyphicon-chevron-right" style="font-size: 10px; margin-right: 5px;"></span> Terms &amp; Condition</a></li>
-                        <li style="margin-bottom: 8px;"><a href="{!url()}privacy" target="_blank"><span class="glyphicon glyphicon-chevron-right" style="font-size: 10px; margin-right: 5px;"></span> Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Social Section -->
-            <div class="col-md-2 footer-social animated fadeInDown">
-                <h4 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px;">Follow Us</h4>
-                <ul style="list-style: none; padding-left: 0;">
-                    <li style="margin-bottom: 8px;"><a href="https://github.com/Velliz/anywhere"><span class="glyphicon fa-github-square" style="margin-right: 8px;"></span> Github</a></li>
-                </ul>
-            </div>
-
-            <!-- Newsletter Section -->
-            <div class="col-md-3 footer-ns animated fadeInRight">
-                <h4 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px;">Newsletter</h4>
-                <p style="margin-bottom: 15px;">Get updates from us!</p>
-                <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Your email" aria-label="Newsletter email input">
-                    <span class="input-group-btn">
-                    <button class="btn btn-default" type="button" aria-label="Subscribe to newsletter">
-                        <span class="glyphicon glyphicon-envelope"></span>
-                    </button>
-                </span>
-                </div>
-                <p class="text-muted" style="margin-top: 10px; font-size: 12px;">We'll never share your email with anyone else.</p>
-            </div>
-        </div>
-    </div>
-</footer>
+    </section>
+</div>
 
 {!js(
-<script src="assets/script/main.js"></script>)}
+<script src="assets/script/main.js?v=2"></script>)}

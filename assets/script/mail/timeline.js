@@ -12,7 +12,10 @@ let dates = $('input[name="dates"]').daterangepicker({
         'format': 'DD/MM/YYYY'
     }
 });
+$('.timeline-view').html(state_box('empty', 'Pilih rentang tanggal untuk menampilkan riwayat.'));
+
 dates.on('apply.daterangepicker', function (ev, picker) {
+    $('.timeline-view').html(state_box('loading', 'Memuat riwayat...'));
     ajax_post(
         `log_mail/search`,
         {
@@ -21,8 +24,6 @@ dates.on('apply.daterangepicker', function (ev, picker) {
         },
         null,
         function (result) {
-            NProgress.done();
-
             let log_mail = result.log_mail;
 
             $('.timeline-view').html(``);
@@ -48,15 +49,13 @@ dates.on('apply.daterangepicker', function (ev, picker) {
             });
 
             if (log_mail.length === 0) {
-                $('.timeline-view').append(`<p><b>No data in selected range</b></p>`);
+                $('.timeline-view').html(state_box('empty', 'Tidak ada data pada rentang tanggal ini.'));
             }
         },
         function (xhr, error) {
-            NProgress.done();
-
-            if (error === 'error') {
-                pnotify(`Timeline error`, xhr.responseJSON.exception.message, 'error');
-            }
+            $('.timeline-view').html(state_box('error', ajax_message(xhr, error), function () {
+                dates.trigger('apply.daterangepicker');
+            }));
         }
     );
 });

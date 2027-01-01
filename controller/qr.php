@@ -55,9 +55,14 @@ class qr extends View
             die(json_encode($data));
         }
 
+        //public endpoint: keep the image to a size the server can draw
         $size = 300;
         if (isset($_GET['size'])) {
-            $size = $_GET['size'];
+            $size = max(1, min(2000, (int)$_GET['size']));
+        }
+        $margin = null;
+        if (isset($_GET['margin'])) {
+            $margin = max(0, min(100, (int)$_GET['margin']));
         }
 
         //generate with new QR lib if with labels
@@ -70,7 +75,7 @@ class qr extends View
                 ->encoding(new Encoding('UTF-8'))
                 ->errorCorrectionLevel(new ErrorCorrectionLevelHigh())
                 ->size($size)
-                ->margin(5)
+                ->margin($margin === null ? 5 : $margin)
                 ->roundBlockSizeMode(new RoundBlockSizeModeMargin())
                 ->labelText($label)
                 ->logoPath(Framework::$factory->getRoot() . '/logo100.png')
@@ -85,10 +90,9 @@ class qr extends View
             die();
         } else {
             $output = 'png';
-            $margin = 2;
 
             header('Content-Type: image/' . $output);
-            QRcode::png($_GET['data'], false, 'L', $size, $margin);
+            QRcode::png($_GET['data'], false, 'L', $size, $margin === null ? 2 : $margin);
         }
 
         die($this->say('QR_FAILED'));

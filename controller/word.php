@@ -104,26 +104,7 @@ class word extends AnywhereView
         $templateProcessor = new TemplateProcessor($tempInput);
         $data = json_decode($this->request_sample, true);
 
-        // Scalar replacements
-        foreach ($data as $key => $value) {
-            if (!is_array($value)) {
-                $templateProcessor->setValue($key, $value);
-            }
-        }
-
-        // Clone rows for array data
-        foreach ($data as $key => $value) {
-            if (is_array($value) && isset($value[0]) && is_array($value[0])) {
-                $firstSubKey = array_key_first($value[0]);
-                $templateProcessor->cloneRow("$key.$firstSubKey", count($value));
-                foreach ($value as $index => $row) {
-                    $rowIndex = $index + 1;
-                    foreach ($row as $subKey => $subValue) {
-                        $templateProcessor->setValue("$key.$subKey#$rowIndex", $subValue);
-                    }
-                }
-            }
-        }
+        $this->FillTemplate($templateProcessor, $data);
 
         // 3. Save to temp output file
         $tempOutput = tempnam(sys_get_temp_dir(), 'out_') . '.docx';
@@ -176,26 +157,7 @@ class word extends AnywhereView
         $templateProcessor = new TemplateProcessor($tempInput);
         $data = json_decode($this->request_sample, true);
 
-        // Scalar replacements
-        foreach ($data as $key => $value) {
-            if (!is_array($value)) {
-                $templateProcessor->setValue($key, $value);
-            }
-        }
-
-        // Clone rows for array data
-        foreach ($data as $key => $value) {
-            if (is_array($value) && isset($value[0]) && is_array($value[0])) {
-                $firstSubKey = array_key_first($value[0]);
-                $templateProcessor->cloneRow("$key.$firstSubKey", count($value));
-                foreach ($value as $index => $row) {
-                    $rowIndex = $index + 1;
-                    foreach ($row as $subKey => $subValue) {
-                        $templateProcessor->setValue("$key.$subKey#$rowIndex", $subValue);
-                    }
-                }
-            }
-        }
+        $this->FillTemplate($templateProcessor, $data);
 
         // 3. Save to temp output file
         $tempOutput = tempnam(sys_get_temp_dir(), 'out_') . '.docx';
@@ -209,7 +171,7 @@ class word extends AnywhereView
         $log_word->word_id = $wordId;
         $log_word->user_id = $wordRender['user_id'];
         $log_word->sent_at = $this->GetServerDateTime();
-        $log_word->json_data = json_encode($this->request_sample, true);
+        $log_word->json_data = $this->request_sample;
         $log_word->creator_info = $_POST['creator'] ?? null;
         $log_word->processing_time = 0;
         $log_word->save();
@@ -255,27 +217,12 @@ class word extends AnywhereView
         // 2. Use TemplateProcessor
         $templateProcessor = new TemplateProcessor($tempInput);
         $data = json_decode($this->request_sample, true);
-
-        // Scalar replacements
-        foreach ($data as $key => $value) {
-            if (!is_array($value)) {
-                $templateProcessor->setValue("!$key", $value);
-            }
+        if (is_string($data)) {
+            //older log rows were encoded twice
+            $data = json_decode($data, true);
         }
 
-        // Clone rows for array data
-        foreach ($data as $key => $value) {
-            if (is_array($value) && isset($value[0]) && is_array($value[0])) {
-                $firstSubKey = array_key_first($value[0]);
-                $templateProcessor->cloneRow("!$key.$firstSubKey", count($value));
-                foreach ($value as $index => $row) {
-                    $rowIndex = $index + 1;
-                    foreach ($row as $subKey => $subValue) {
-                        $templateProcessor->setValue("!$key.$subKey#$rowIndex", $subValue);
-                    }
-                }
-            }
-        }
+        $this->FillTemplate($templateProcessor, $data);
 
         // 3. Save to temp output file
         $tempOutput = tempnam(sys_get_temp_dir(), 'out_') . '.docx';
@@ -310,6 +257,45 @@ class word extends AnywhereView
         $data['id_word'] = $id_word;
 
         return $data;
+    }
+
+    /**
+     * @param TemplateProcessor $templateProcessor
+     * @param array $data
+     */
+    private function FillTemplate($templateProcessor, $data)
+    {
+        // Scalar replacements
+        foreach ($data as $key => $value) {
+            if (!is_array($value)) {
+                $templateProcessor->setValue($key, $this->EscapeXml($value));
+            }
+        }
+
+        // Clone rows for array data
+        foreach ($data as $key => $value) {
+            if (is_array($value) && isset($value[0]) && is_array($value[0])) {
+                $firstSubKey = array_key_first($value[0]);
+                $templateProcessor->cloneRow("$key.$firstSubKey", count($value));
+                foreach ($value as $index => $row) {
+                    $rowIndex = $index + 1;
+                    foreach ($row as $subKey => $subValue) {
+                        $templateProcessor->setValue("$key.$subKey#$rowIndex", $this->EscapeXml($subValue));
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * A bare & or < makes the document unreadable. Values the caller already
+     * escaped (&amp;) are kept as they are.
+     * @param mixed $value
+     * @return string
+     */
+    private function EscapeXml($value)
+    {
+        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8', false);
     }
 
 }
