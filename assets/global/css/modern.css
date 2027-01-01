@@ -84,7 +84,9 @@ button:focus-visible,
 
 .navbar-blue .navbar-brand img,
 .site-footer-brand img {
-    filter: invert(1);
+    padding: 2px;
+    border-radius: 50%;
+    background: #fff;
 }
 
 @media (max-width: 767px) {
