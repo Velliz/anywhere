@@ -2,17 +2,64 @@
 
 <div class="container doc" data-public>
     <header class="doc-head">
-        <h1>Panduan PTE</h1>
-        <p>Puko Template Engine (PTE) mengisi template HTML Anda dengan data JSON.</p>
+        <h1>Menulis template (PTE)</h1>
+        <p>Puko Template Engine (PTE) mengisi template PDF dan email Anda dengan data JSON.</p>
     </header>
     <article class="prose">
-        <p>Satu nilai ditulis sebagai tag, dan daftar ditulis di antara tag pembuka dan penutup:</p>
-        <pre><code>&lt;h1&gt;&#123;!title&#125;&lt;/h1&gt;
+        <p>Word memakai penanda yang berbeda, lihat <a href="{!url()}guide#word">panduan Word</a>.</p>
 
-&lt;!--&#123;!users&#125;--&gt;
-    &lt;p&gt;&#123;!name&#125; - &#123;!email&#125;&lt;/p&gt;
-&lt;!--&#123;/users&#125;--&gt;</code></pre>
-        <p>Dokumentasi lengkap tersedia di <a href="https://github.com/Velliz/pte">github.com/Velliz/pte</a>. Kembali ke <a href="{!url()}guide">panduan penggunaan</a>.</p>
+        <h2>Satu nilai</h2>
+        <p>Tulis nama field di antara <code>&#123;!</code> dan <code>&#125;</code>. Huruf besar dan kecil dibedakan.</p>
+        <pre><code>&lt;h1&gt;Invoice &#123;!nomor&#125;&lt;/h1&gt;</code></pre>
+        <pre><code>{"nomor": "INV-001"&#125;</code></pre>
+        <p>Field yang tidak ada di data dikosongkan tanpa pesan galat, jadi periksa ejaannya jika sebuah nilai tidak muncul.</p>
+
+        <h2>Daftar</h2>
+        <p>Tulis bagian yang diulang di antara tag pembuka dan penutup. Keduanya harus berada di dalam komentar HTML.</p>
+        <pre><code>&lt;table&gt;
+    &lt;!--&#123;!barang&#125;--&gt;
+    &lt;tr&gt;
+        &lt;td&gt;&#123;!nama&#125;&lt;/td&gt;
+        &lt;td&gt;&#123;!harga&#125;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;!--&#123;/barang&#125;--&gt;
+&lt;/table&gt;</code></pre>
+        <pre><code>{
+  "barang": [
+    {"nama": "Kertas A4", "harga": "55.000"&#125;,
+    {"nama": "Tinta", "harga": "120.000"&#125;
+  ]
+&#125;</code></pre>
+        <ul>
+            <li>Setiap isi daftar harus berupa objek. Daftar teks seperti <code>["a", "b"]</code> tidak bisa ditampilkan.</li>
+            <li>Di dalam daftar, hanya field milik isi daftar itu yang terbaca. Jika perlu nilai dari luar, sertakan di setiap isi daftar.</li>
+            <li>Daftar boleh berada di dalam daftar lain.</li>
+            <li>Daftar kosong tidak menampilkan apa pun.</li>
+        </ul>
+
+        <h2>Objek</h2>
+        <p>Tag yang sama membuka satu objek. Penulisan dengan titik seperti <code>&#123;!pelanggan.nama&#125;</code> tidak didukung.</p>
+        <pre><code>&lt;!--&#123;!pelanggan&#125;--&gt;
+&lt;p&gt;&#123;!nama&#125;, &#123;!kota&#125;&lt;/p&gt;
+&lt;!--&#123;/pelanggan&#125;--&gt;</code></pre>
+        <pre><code>{"pelanggan": {"nama": "PT Maju Jaya", "kota": "Bandung"&#125;&#125;</code></pre>
+
+        <h2>Menampilkan bagian tertentu saja</h2>
+        <p>Isi dengan <code>true</code> untuk menampilkan atau <code>false</code> untuk menyembunyikan. Nilai dari luar tidak terbaca di dalamnya, jadi pakai untuk teks tetap.</p>
+        <pre><code>&lt;!--&#123;!lunas&#125;--&gt;
+&lt;p&gt;LUNAS&lt;/p&gt;
+&lt;!--&#123;/lunas&#125;--&gt;</code></pre>
+        <pre><code>{"lunas": true&#125;</code></pre>
+        <p>Jika bagian itu perlu menampilkan data, kirim daftar berisi satu objek, atau daftar kosong untuk menyembunyikannya.</p>
+
+        <h2>Format dan keamanan</h2>
+        <ul>
+            <li>PTE tidak memformat angka atau tanggal. Kirim nilai yang sudah jadi sebagai teks, misalnya <code>"1.500.000"</code>.</li>
+            <li>Nilai dicetak apa adanya, termasuk tag HTML. Jika nilainya diketik pengguna, bersihkan dulu, misalnya dengan <code>htmlspecialchars()</code> di PHP.</li>
+            <li>Tag juga bisa dipakai di CSS. Selalu kirim nilainya, karena <code>color: ;</code> yang kosong bisa merusak tampilan.</li>
+        </ul>
+
+        <p>Kembali ke <a href="{!url()}guide">panduan penggunaan</a>. Kode sumber PTE ada di <a href="https://github.com/Velliz/pte">github.com/Velliz/pte</a>.</p>
     </article>
 </div>
 

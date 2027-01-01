@@ -336,4 +336,51 @@ class users extends Service
         ];
     }
 
+    /**
+     * Numbers for the dashboard overview: templates and API calls of the last 30 days.
+     * @return array
+     * @throws Exception
+     * #Auth bearer true
+     */
+    public function overview()
+    {
+        $uid = (int)$this->user['id'];
+        $services = ['pdf', 'excel', 'word', 'mail', 'images'];
+
+        $totals = ['digital_signs' => 0];
+        foreach ($services as $service) {
+            $totals[$service] = 0;
+            $totals["log_{$service}"] = 0;
+        }
+        $recent = array_fill_keys($services, 0);
+        foreach (usersContracts::CountRecords($uid) as $row) {
+            $totals[$row['name']] = (int)$row['total'];
+        }
+
+        //30 days up to today, and the 30 days before that to compare with
+        $days = [];
+        for ($i = 29; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-{$i} days"));
+            $days[$date] = ['date' => $date] + array_fill_keys($services, 0);
+        }
+        $previous = 0;
+        foreach (usersContracts::CountDailyRenders($uid, date('Y-m-d', strtotime('-59 days'))) as $row) {
+            if (isset($days[$row['day']])) {
+                $days[$row['day']][$row['name']] = (int)$row['total'];
+                $recent[$row['name']] += (int)$row['total'];
+            } else if ($row['day'] < key($days)) {
+                $previous += (int)$row['total'];
+            }
+        }
+
+        return [
+            'overview' => [
+                'totals' => $totals,
+                'recent' => $recent,
+                'previous' => $previous,
+                'days' => array_values($days)
+            ]
+        ];
+    }
+
 }

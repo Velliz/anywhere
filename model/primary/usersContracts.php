@@ -224,4 +224,65 @@ class usersContracts extends users implements ModelContracts
         $data = DBI::Prepare($sql)->FirstRow($api_key);
         return $data['id'];
     }
+
+    /**
+     * Everything a user owns, one row per table.
+     * @param int $user_id
+     * @return array rows of name, total
+     * @throws Exception
+     */
+    public static function CountRecords($user_id)
+    {
+        $tables = self::ExistingTables(['pdf', 'excel', 'word', 'mail', 'images', 'digital_signs',
+            'log_pdf', 'log_excel', 'log_word', 'log_mail', 'log_images']);
+        if (sizeof($tables) === 0) {
+            return [];
+        }
+
+        $sql = [];
+        foreach ($tables as $table) {
+            $sql[] = "SELECT '{$table}' name, COUNT(id) total FROM {$table} WHERE dflag = 0 AND user_id = @1";
+        }
+        return DBI::Prepare(implode(' UNION ALL ', $sql))->GetData(array_fill(0, sizeof($tables), $user_id));
+    }
+
+    /**
+     * API calls per service and day. Uses created: sent_at changes whenever a log row is updated.
+     * @param int $user_id
+     * @param string $since Y-m-d
+     * @return array rows of name, day, total
+     * @throws Exception
+     */
+    public static function CountDailyRenders($user_id, $since)
+    {
+        $sql = [];
+        $parameters = [];
+        foreach (self::ExistingTables(['log_pdf', 'log_excel', 'log_word', 'log_mail', 'log_images']) as $table) {
+            $service = substr($table, 4);
+            $sql[] = "SELECT '{$service}' name, DATE(created) day, COUNT(id) total FROM {$table}
+            WHERE dflag = 0 AND user_id = @1 AND created >= @2 GROUP BY DATE(created)";
+            $parameters[] = $user_id;
+            $parameters[] = $since;
+        }
+        if (sizeof($sql) === 0) {
+            return [];
+        }
+        return DBI::Prepare(implode(' UNION ALL ', $sql))->GetData($parameters);
+    }
+
+    /**
+     * Older installations miss some tables (Word came later); one missing
+     * table must not hide every other number.
+     * @param array $tables fixed names, never user input
+     * @return array
+     * @throws Exception
+     */
+    private static function ExistingTables($tables)
+    {
+        $sql = sprintf("SELECT TABLE_NAME name FROM information_schema.TABLES
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('%s');", implode("','", $tables));
+        $existing = array_column(DBI::Prepare($sql)->GetData(), 'name');
+        return array_values(array_intersect($tables, $existing));
+    }
+
 }

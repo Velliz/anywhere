@@ -1263,6 +1263,13 @@
                 "POST"
             ]
         ],
+        "users/overview" => [
+            "controller" => "primary\\users",
+            "function" => "overview",
+            "accept" => [
+                "GET"
+            ]
+        ],
         "users/search" => [
             "controller" => "primary\\users",
             "function" => "search",

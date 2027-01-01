@@ -7,14 +7,21 @@
     </header>
     <div class="doc-layout">
         <nav class="doc-toc" aria-label="Daftar isi">
+            <a href="{!url()}guide#mulai">Dasar API</a>
             <a href="{!url()}guide#pdf">PDF</a>
             <a href="{!url()}guide#mail">Email</a>
             <a href="{!url()}guide#excel">Spreadsheet</a>
+            <a href="{!url()}guide#word">Word</a>
             <a href="{!url()}guide#image">Gambar</a>
+            <a href="{!url()}guide#qr">QR code</a>
             <a href="{!url()}guide#self-sign">Tanda tangan digital</a>
-            <a href="{!url()}guide/pte">Template engine (PTE)</a>
+            <a href="{!url()}guide#convert">Ubah berkas ke PDF</a>
+            <a href="{!url()}guide/pte">Menulis template (PTE)</a>
         </nav>
         <article class="prose">
+            <section id="mulai">
+                {!mulai}
+            </section>
             <section id="pdf">
                 {!pdf}
             </section>
@@ -24,11 +31,20 @@
             <section id="excel">
                 {!excel}
             </section>
+            <section id="word">
+                {!word}
+            </section>
             <section id="image">
                 {!image}
             </section>
+            <section id="qr">
+                {!qr}
+            </section>
             <section id="self-sign">
                 {!self-sign}
+            </section>
+            <section id="convert">
+                {!convert}
             </section>
         </article>
     </div>
