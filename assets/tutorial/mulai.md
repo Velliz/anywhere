@@ -67,4 +67,4 @@ Jawaban ini tetap berstatus HTTP 200, jadi periksa `Content-Type` sebelum menyim
 
 ## Riwayat
 
-Setiap pemanggilan API render tercatat di halaman riwayat template. Untuk PDF, email, Excel dan Word, data yang Anda kirim ikut tersimpan.
+Setiap pemanggilan API render tercatat di halaman riwayat template. Untuk PDF, email, Excel dan Word, data yang Anda kirim ikut tersimpan. Untuk gambar, hanya waktunya yang dicatat.

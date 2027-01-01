@@ -20,7 +20,6 @@ namespace controller;
 
 use model\primary\imagesContracts;
 use Exception;
-use model\primary\log_imagesContracts;
 use plugins\model\primary\log_images;
 use pukoframework\middleware\View;
 use pukoframework\Request;
@@ -125,7 +124,6 @@ class images extends View
         $log_excel->images_id = $imageId;
         $log_excel->user_id = $imageRender['user_id'];
         $log_excel->sent_at = $this->GetServerDateTime();
-        $log_excel->result_data = $image;
         $log_excel->processing_time = 0.0;
         $log_excel->save();
 
@@ -192,28 +190,6 @@ class images extends View
         $data['id_image'] = $id_image;
 
         return $data;
-    }
-
-    /**
-     * @param $logID
-     * @param $api_key
-     * @param $imagesId
-     * @return void
-     */
-    public function timelinerender($logID, $api_key, $imageId)
-    {
-        $imageRender = imagesContracts::GetImageRender($api_key, $imageId);
-        $logData = log_imagesContracts::GetById($logID);
-
-        header("Cache-Control: no-cache");
-        header("Pragma: no-cache");
-        header("Author: Anywhere 0.1");
-        header('Content-Type: image/png');
-        header('Content-Disposition: inline; filename="' . $imageRender['image_name'] . '.png"');
-
-        echo $logData['result_data'];
-
-        exit();
     }
 
 }

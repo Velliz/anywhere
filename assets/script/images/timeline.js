@@ -2,7 +2,6 @@
 $(function () {
 
     let id_images = $('input[name=id]').val();
-    let api_key = $('input[name=api_key]').val();
 
     let timeline_card = $('.timeline-card').html();
     if (timeline_card !== undefined) {
@@ -30,18 +29,9 @@ $(function () {
 
                 $('.timeline-view').html(``);
                 $.each(log_images, function (key, val) {
-
-                    //$logID, $api_key, $imagesId
-
-                    let iframe = `<img 
-                        class="preview-height preview-width no-padding no-margin" 
-                        src="images/timeline/${val.id}/${api_key}/${val.images_id}"/>`;
-
                     let templates = $.parseHTML(timeline_card);
                     $('.timeline-sequence', templates).html(val.id);
                     $('.timeline-sent_at', templates).html(val.sent_at);
-                    $('.timeline-processing_time', templates).html(val.processing_time);
-                    $('.timeline-preview', templates).html(iframe);
 
                     $('.timeline-view').append(templates);
                 });

@@ -210,7 +210,6 @@ CREATE TABLE `log_images`  (
   `user_id` int NOT NULL,
   `processing_time` double NULL DEFAULT NULL,
   `sent_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
-  `result_data` longblob NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = DYNAMIC;
 
