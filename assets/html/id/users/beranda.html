@@ -1,6 +1,6 @@
 {!css(<link rel="stylesheet" type="text/css" href="assets/vendor/datatables/datatables.css"/>)}
 {!css(<link rel="stylesheet" type="text/css" href="assets/vendor/datatables/Buttons-1.6.1/css/buttons.bootstrap.css"/>)}
-{!css(<link rel="stylesheet" type="text/css" href="assets/styles/users/beranda.css"/>)}
+{!css(<link rel="stylesheet" type="text/css" href="assets/styles/users/beranda.css?v=2"/>)}
 
 <div class="container content-main">
     <div class="console">
@@ -95,7 +95,7 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="pdf-table" class="table table-bordered full-width">
+                <table id="pdf-table" class="table service-table full-width">
                     <thead>
                     <tr>
                         <th>Nama template</th>
@@ -125,11 +125,11 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="excel-table" class="table table-bordered full-width">
+                <table id="excel-table" class="table service-table full-width">
                     <thead>
                     <tr>
                         <th>Nama template</th>
-                        <th>Metode HTTP</th>
+                        <th>Metode</th>
                         <th>Aksi</th>
                     </tr>
                     </thead>
@@ -152,7 +152,7 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="word-table" class="table table-bordered full-width">
+                <table id="word-table" class="table service-table full-width">
                     <thead>
                     <tr>
                         <th>Nama template</th>
@@ -178,7 +178,7 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="mail-table" class="table table-bordered full-width">
+                <table id="mail-table" class="table service-table full-width">
                     <thead>
                     <tr>
                         <th>Nama template</th>
@@ -205,13 +205,13 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="image-table" class="table table-bordered">
+                <table id="image-table" class="table service-table full-width">
                     <thead>
                     <tr>
                         <th>Nama gambar</th>
                         <th>Placeholder</th>
-                        <th>Tipe</th>
-                        <th>Koordinat</th>
+                        <th>Metode</th>
+                        <th>Area</th>
                         <th>Aksi</th>
                     </tr>
                     </thead>
@@ -234,17 +234,13 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="digitalsign-table" class="table table-bordered">
+                <table id="digitalsign-table" class="table service-table full-width">
                     <thead>
                     <tr>
-                        <th>Nama</th>
-                        <th>Email</th>
+                        <th>Penandatangan</th>
                         <th>Tipe</th>
-                        <th>Jenis kelamin</th>
                         <th>Organisasi</th>
-                        <th>Unit kerja</th>
-                        <th>Posisi</th>
-                        <th width="170">Aksi</th>
+                        <th>Aksi</th>
                     </tr>
                     </thead>
                     <tbody></tbody>
@@ -305,10 +301,12 @@
                 </div>
             </header>
             <div class="console-body">
-                <table id="var-table" class="table table-bordered">
+                <table id="var-table" class="table service-table full-width">
                     <thead>
                         <tr>
                             <th>Variabel</th>
+                            <th>Nilai</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -331,5 +329,5 @@
 )}
 
 {!js(<script src="assets/script/auth.js?v=2"></script>)}
-{!js(<script src="assets/script/users/beranda.js"></script>)}
+{!js(<script src="assets/script/users/beranda.js?v=2"></script>)}
 {!js(<script src="assets/script/users/overview.js"></script>)}

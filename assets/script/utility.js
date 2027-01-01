@@ -312,25 +312,25 @@ $(document).on('processing.dt', function (e, settings, show) {
 
 const datatables_config = {
     'buttons': {
-        'pageLength': 'Show %d data'
+        'pageLength': 'Tampilkan %d baris'
     },
     'decimal': '',
-    'emptyTable': 'No data founds',
-    'info': 'Result _START_ to _END_ from _TOTAL_ templates',
-    'infoEmpty': 'Result 0 to 0 from 0 row',
-    'infoFiltered': '(Filtered from _MAX_ rows)',
+    'emptyTable': 'Belum ada data',
+    'info': '_START_ sampai _END_ dari _TOTAL_ data',
+    'infoEmpty': '0 data',
+    'infoFiltered': '(disaring dari _MAX_ data)',
     'infoPostFix': '',
-    'thousands': ',',
-    'lengthMenu': 'Show data _MENU_',
-    'loadingRecords': 'Retrieving data...',
-    'processing': 'Processing data...',
-    'search': 'Filter:',
-    'zeroRecords': 'Search result not found',
+    'thousands': '.',
+    'lengthMenu': 'Tampilkan _MENU_ baris',
+    'loadingRecords': 'Memuat data...',
+    'processing': 'Memuat data...',
+    'search': 'Cari:',
+    'zeroRecords': 'Tidak ada yang cocok dengan pencarian',
     'paginate': {
-        'first': 'First',
-        'last': 'Last',
-        'next': 'Next',
-        'previous': 'Prev.'
+        'first': 'Pertama',
+        'last': 'Terakhir',
+        'next': 'Berikutnya',
+        'previous': 'Sebelumnya'
     },
     'aria': {
         'sortAscending': ': pilih untuk mengurutkan kecil ke besar',

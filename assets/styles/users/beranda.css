@@ -115,6 +115,113 @@
     overflow-wrap: anywhere;
 }
 
+/* Template tables */
+.service-table.table > thead > tr > th {
+    padding: 10px 12px;
+    background: none;
+    border-bottom: 1px solid #cbd5e1;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.service-table.table > tbody > tr > td {
+    padding: 12px;
+    border-top: 0;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.service-table.table > tbody > tr:hover > td {
+    background: #f5f7fb;
+}
+
+.service-table td b {
+    font-size: 16px;
+}
+
+.service-table td small {
+    display: block;
+    color: #5b6474;
+    font-size: 13px;
+}
+
+.service-table td b,
+.service-table td small {
+    overflow-wrap: anywhere;
+}
+
+.service-table code {
+    padding: 0;
+    background: none;
+    color: #111827;
+    font-size: 14px;
+}
+
+.service-table textarea.form-control {
+    width: 100%;
+    min-width: 280px;
+    min-height: 36px;
+    resize: vertical;
+}
+
+.row-tag {
+    padding: 3px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.service-table .row-nowrap {
+    white-space: nowrap;
+}
+
+.row-empty {
+    color: #5b6474;
+    font-style: italic;
+}
+
+/* a small sheet of paper in the template's orientation */
+.row-page {
+    display: inline-block;
+    width: 12px;
+    height: 16px;
+    margin: 0 8px 0 2px;
+    border: 2px solid var(--service);
+    border-radius: 2px;
+    vertical-align: -3px;
+}
+
+.row-page.is-landscape {
+    width: 16px;
+    height: 12px;
+    margin: 0 6px 0 0;
+    vertical-align: -1px;
+}
+
+.service-table.table .row-actions {
+    width: 1%;
+    text-align: right;
+}
+
+.row-actions > div {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.row-actions .btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.row-actions .btn-default .fa {
+    margin-right: 3px;
+    color: var(--service);
+}
+
 /* Overview */
 .overview-top {
     display: grid;
@@ -388,6 +495,52 @@
 }
 
 @media (max-width: 767px) {
+    /* rows become stacked blocks, so the buttons stay on screen */
+    .service-table.table,
+    .service-table.table > tbody,
+    .service-table.table > tbody > tr,
+    .service-table.table > tbody > tr > td {
+        display: block;
+        width: auto;
+    }
+
+    .service-table.table > thead {
+        display: none;
+    }
+
+    .service-table.table > tbody > tr {
+        padding: 14px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .service-table.table > tbody > tr:first-child {
+        border-top: 1px solid #cbd5e1;
+    }
+
+    .service-table.table > tbody > tr > td {
+        padding: 3px 0;
+        border: 0;
+    }
+
+    .service-table.table > tbody > tr:hover > td {
+        background: none;
+    }
+
+    .service-table.table .row-actions {
+        width: auto;
+        padding-top: 10px;
+        text-align: left;
+    }
+
+    .row-actions > div {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .row-actions .btn {
+        padding: 9px 12px;
+    }
+
     .console-panel {
         padding: 20px 16px 24px;
     }
