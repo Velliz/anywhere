@@ -69,6 +69,30 @@ button:focus-visible,
     background-color: #fff;
 }
 
+/* logo100.png is black with a see-through arrow: white on the dark bars */
+.navbar-blue .navbar-brand,
+.site-footer-brand strong {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #fff;
+}
+
+.navbar-blue .navbar-brand {
+    font-weight: 700;
+}
+
+.navbar-blue .navbar-brand img,
+.site-footer-brand img {
+    filter: invert(1);
+}
+
+@media (max-width: 767px) {
+    .navbar-blue .navbar-brand {
+        margin-left: 0;
+    }
+}
+
 .dropdown-menu {
     border: 1px solid var(--aw-line);
     box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14);

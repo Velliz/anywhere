@@ -7,6 +7,9 @@ RewriteRule ^(storage|vendor|config|controller|model|plugins|bootstrap|tests|upg
 RewriteRule \.(sql|lock|env|ini|log|md|yml|yaml|sh)$ - [F,L,NC]
 RewriteRule ^(composer\.json|package\.json|package-lock\.json|gulpfile\.js|phpunit\.xml|puko|routes\.php|Dockerfile)$ - [F,L,NC]
 
+# browsers ask for this when a page has no icon of its own, such as a PDF
+RewriteRule ^favicon\.ico$ logo100.png [L]
+
 # only the front controller may execute PHP
 RewriteCond %{REQUEST_URI} !^/index\.php$
 RewriteRule \.(php|phtml|phar|php\d)$ - [F,L,NC]

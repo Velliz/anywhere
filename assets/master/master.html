@@ -10,6 +10,8 @@
     <meta name="author" content="Didit Velliz">
 
     <title>{!PageTitle} | Anywhere</title>
+    <link href="{!url()}logo100.png" rel="icon" type="image/png">
+    <link href="{!url()}logo100.png" rel="apple-touch-icon">
 
     <link href="assets/global/css/bootstrap.css" rel="stylesheet" type="text/css">
     <link href="assets/global/css/stylish-portfolio.css" rel="stylesheet" type="text/css">
@@ -50,13 +52,11 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
+            <a class="navbar-brand" href="{!url()}"><img src="{!url()}logo100.png" alt="" width="28" height="28"> Anywhere</a>
         </div>
 
         <div class="navbar-collapse collapse" id="navbar">
             <div class="guest-menu" style="display: none;">
-                <ul class="nav navbar-nav">
-                    <li><a href="{!url()}">Anywhere</a></li>
-                </ul>
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="{!url()}guide">Panduan</a></li>
                     <li><a href="{!url()}login">Masuk</a></li>
@@ -103,7 +103,7 @@
 <footer class="site-footer">
     <div class="container">
         <div class="site-footer-brand">
-            <strong>Anywhere</strong>
+            <strong><img src="{!url()}logo100.png" alt="" width="32" height="32"> Anywhere</strong>
             <p>Output-as-a-Service untuk aplikasi yang perlu menghasilkan dokumen.</p>
         </div>
         <nav aria-label="Tentang Anywhere">
@@ -125,7 +125,7 @@
 </footer>
 
 {!part(css)}
-<link href="assets/global/css/modern.css" rel="stylesheet" type="text/css">
+<link href="assets/global/css/modern.css?v=2" rel="stylesheet" type="text/css">
 
 <script src="assets/global/js/jquery.js"></script>
 <script src="assets/global/js/bootstrap.min.js"></script>
